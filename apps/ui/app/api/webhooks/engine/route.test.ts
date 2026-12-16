@@ -61,8 +61,6 @@ let incidentOpens = true
 let resolvedUsers: string[] = []
 // The emails of the day, the one about to leave included.
 let sentToday = 1
-// The failure emails already sent to the person: this week, or about this coworker.
-let failuresEmailed = 0
 let authUser: Record<string, unknown> = {}
 let blockedDomain = false
 
@@ -100,11 +98,7 @@ function resolve(table: string, calls: readonly SupabaseCall[]) {
     if (table === 'rpc:open_notification_incident') return { data: incidentOpens }
     if (table === 'rpc:resolve_notification_incidents') return { data: resolvedUsers }
     if (table === 'rpc:email_domain_is_blocked') return { data: blockedDomain }
-    if (table === 'notification_email_dispatches') {
-        if (writeMethodOf(calls)) return { data: { id: 'dispatch-1', created_at: '2026-12-15T12:00:00.000Z' } }
-        if (eqValue(calls, 'kind') !== 'error') return { count: sentToday }
-        return { data: Array.from({ length: failuresEmailed }, (_, index) => ({ id: `dispatch-earlier-${index}`, created_at: '2026-12-14T12:00:00.000Z', source_key: 'agent-own:schedule:weekly' })) }
-    }
+    if (table === 'notification_email_dispatches') return writeMethodOf(calls) ? { data: { id: 'dispatch-1' } } : { count: sentToday }
     if (table === 'services') return { data: [{ slug: 'gmail', name: 'Gmail', icon: null, category: 'communication' }] }
     if (table === 'workspace_getting_started') return { data: [] }
     if (table === 'workspace_onboarding') return { data: null }
@@ -136,7 +130,6 @@ describe('POST /api/webhooks/engine', () => {
         incidentOpens = true
         resolvedUsers = []
         sentToday = 1
-        failuresEmailed = 0
         authUser = {}
         blockedDomain = false
         db = fakeSupabase(resolve)
@@ -557,29 +550,14 @@ describe('POST /api/webhooks/engine', () => {
             expect(sendNotificationEmail).toHaveBeenCalledWith(expect.objectContaining({ app: 'Gmail', message: 'I need Gmail to sort the support inbox.' }))
         })
 
-        it('tells a broken run in the words of the inbox', async () => {
+        it('keeps a broken run in the inbox, without an email', async () => {
             session = { id: 'session-1', source: 'schedule' }
             prefsOf['user-2'] = { version: 2, email: true, coworkers: { 'agent-own': { mode: 'default', follow: true } } }
 
             await POST(request(notification({ event: 'agent.schedule.completed', kind: 'error', source: 'schedule', message: 'Schedule "weekly" failed: boom', metadata: { scheduleSlug: 'weekly', error: 'The Google Sheets token expired.' } })))
 
-            expect(sendNotificationEmail).toHaveBeenCalledTimes(1)
-            expect(sendNotificationEmail).toHaveBeenCalledWith(expect.objectContaining({ kind: 'error', message: 'The Google Sheets token expired.' }))
-        })
-
-        it('tells a person of a broken coworker once: its first failure, and one a week at most', async () => {
-            session = { id: 'session-1', source: 'schedule' }
-            prefsOf['user-2'] = { version: 2, email: true, coworkers: { 'agent-own': { mode: 'default', follow: true } } }
-            failuresEmailed = 1
-
-            await POST(request(notification({ event: 'agent.schedule.completed', kind: 'error', source: 'schedule', metadata: { scheduleSlug: 'weekly', error: 'boom' } })))
-
+            expect(db.writes('notifications')).toEqual([expect.objectContaining({ payload: expect.objectContaining({ kind: 'error' }) })])
             expect(sendNotificationEmail).not.toHaveBeenCalled()
-            expect(db.chainsOn('rpc:open_notification_incident')).toHaveLength(0)
-            const [week, coworker] = db.chainsOn('notification_email_dispatches').filter(chain => !writeMethodOf(chain))
-            expect(week.some(call => call.method === 'gte' && call.args[0] === 'created_at')).toBe(true)
-            expect(week.some(call => call.method === 'eq' && call.args[0] === 'workspace_id' && call.args[1] === WORKSPACE_ID)).toBe(true)
-            expect(coworker.some(call => call.method === 'like' && call.args[0] === 'source_key' && String(call.args[1]).endsWith(':%'))).toBe(true)
         })
 
         it('leaves a run its account turned away to the alert of the account', async () => {
