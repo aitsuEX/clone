@@ -13661,10 +13661,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -17596,7 +17594,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "de": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -31260,10 +31259,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -35195,7 +35192,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "es": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -48859,10 +48857,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -52794,7 +52790,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "fr": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -66458,10 +66455,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -70393,7 +70388,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "he": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -84057,10 +84053,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -87992,7 +87986,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "it": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -101656,10 +101651,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -105591,7 +105584,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "ja": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -119255,10 +119249,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -123190,7 +123182,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "ko": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -136854,10 +136847,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -140789,7 +140780,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "nl": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -154453,10 +154445,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -158388,7 +158378,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "pt": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -172052,10 +172043,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -175987,7 +175976,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "ro": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -189651,10 +189641,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -193586,7 +193574,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "ru": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -207250,10 +207239,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -211185,7 +211172,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "tr": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -224849,10 +224837,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -228784,7 +228770,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "uk": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -242448,10 +242435,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -246383,7 +246368,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "vi": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -260047,10 +260033,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -263982,7 +263966,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "zh": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -277646,10 +277631,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -281581,7 +281564,8 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     },
     "zh-TW": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -295245,10 +295229,8 @@
         "mobileConnectors.tabs.available": "e674447337e8",
         "mobileConnectors.tabs.connected": "22965568d22a",
         "mobileConnectors.title": "8e2637553d40",
-        "mobileCoworker.access.aiProvidersAdminOnly": "d05ae886c666",
         "mobileCoworker.access.boxesFailed": "012c8c12a805",
         "mobileCoworker.access.boxManage": "89ebda9af141",
-        "mobileCoworker.access.foremanAdminOnly": "4ffa4dd61f7d",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
         "mobileCoworker.apps.add": "0338d3742c99",
@@ -299180,6 +299162,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054"
+        "workspaceView.tile.unpin": "ee3c71613054",
+        "mobileCoworker.access.role": "75005ff83650"
     }
 }
