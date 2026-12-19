@@ -4,6 +4,7 @@ import { mkdir, rename, rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { DEFAULT_CONNECTION_MODELS, KIMI_REGION, PROVIDER_LABELS } from '@rerun/contracts'
 import { connectionDir, kimiHomeDir, kimiSignInDir } from '../config/paths.js'
+import { withoutAnsi } from '../lib/ansi.js'
 import { newId } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
 import { ensureKimiInstalled, kimiLoginArgs, kimiProcessEnv } from '../runtime/kimi-cli.js'
@@ -58,12 +59,11 @@ const sessions = new Map<string, Session>()
 // Sign-ins between their call and their process (the CLI downloads on the first one): they count already.
 let starting = 0
 
-const ANSI = /\u001b\[[0-9;?]*[A-Za-z]/g
 const KIMI_LINK = /https:\/\/www\.kimi\.ai\/code\/authorize_device\?user_code=([A-Za-z0-9-]+)/
 const CODE_LIFETIME = /expires in (\d+)\s*s/i
 const LOGGED_IN = /Logged in to managed:kimi-code\./
 
-const plainOutput = (session: Session) => session.output.replace(ANSI, '')
+const plainOutput = (session: Session) => withoutAnsi(session.output)
 
 function keepFor(session: Session, ms: number): void {
     clearTimeout(session.timer)
@@ -108,11 +108,11 @@ function waitForCode(session: Session): Promise<DeviceCode> {
             clearTimeout(grace)
             session.child.stdout?.off('data', check)
             session.child.stderr?.off('data', check)
-            session.child.off('exit', check)
+            session.child.off('close', check)
         }
         session.child.stdout?.on('data', check)
         session.child.stderr?.on('data', check)
-        session.child.on('exit', check)
+        session.child.on('close', check)
         check()
     })
 }
@@ -163,12 +163,14 @@ async function spawnSignIn(): Promise<Session> {
     const child = spawn(bin, kimiLoginArgs(), { cwd: home, env: kimiProcessEnv(home), stdio: ['ignore', 'pipe', 'pipe'] })
     const session: Session = { id, home, child, output: '', exited: false, exitCode: null, expiresAt: Date.now() + KIMI_SIGN_IN_TTL_MS, finishing: null, connectionId: null }
     keepFor(session, KIMI_SIGN_IN_TTL_MS)
+    // The line that says how the sign-in ended comes last: what is kept is the end.
     const collect = (chunk: Buffer) => {
-        if (session.output.length < OUTPUT_CAP) session.output += chunk.toString('utf8')
+        session.output = (session.output + chunk.toString('utf8')).slice(-OUTPUT_CAP)
     }
     child.stdout?.on('data', collect)
     child.stderr?.on('data', collect)
-    child.on('exit', code => {
+    // `close` rather than `exit`: by then the CLI's last line ("Logged in…") has been read.
+    child.on('close', code => {
         session.exited = true
         session.exitCode = code
     })
