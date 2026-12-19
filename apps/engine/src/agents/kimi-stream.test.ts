@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { AcpRequestError } from './acp/client.js'
-import { isKimiClientMcpCall, kimiFailureOf, kimiPromptBlocks, kimiToolCall, type KimiFailure } from './kimi-stream.js'
+import { isKimiClientMcpCall, kimiFailureOf, kimiPromptBlocks, kimiRetryNotice, kimiToolCall, type KimiFailure } from './kimi-stream.js'
 
 const userTurn = (text: string) => ({ role: 'user' as const, content: [{ type: 'text' as const, text }] })
 
@@ -37,6 +37,11 @@ const REFUSALS: Array<[string, unknown, KimiFailure | null]> = [
     ['an account without Kimi Code', new AcpRequestError('session/prompt', { code: -32000, message: NO_PLAN }), { kind: 'no_plan' }],
     ['a membership Kimi cannot verify', new Error('403 We are unable to verify your membership benefits'), { kind: 'no_plan' }],
     ['a model the tier does not serve', new Error('403 Your current subscription does not have access to k3.1-pro-highspeed'), { kind: 'model' }],
+    [
+        'a model the tier does not serve, as the CLI passes it on (17/12/2026)',
+        new AcpRequestError('session/prompt', { code: -32000, message: 'Authentication required: Your current subscription does not have access to k3.1-pro-highspeed. Upgrade to higher-tier Kimi Code plans. Upgrade: https://www.kimi.com/code?from=server_k31-pro-highspeed_error#pricing' }),
+        { kind: 'model' },
+    ],
     ['a context the tier does not serve', new Error('403 Your current subscription supports only k3.1-pro up to 256K context'), { kind: 'model' }],
     ['a spent 5-hour window', new Error("429 You've reached your 5-hour usage limit"), { kind: 'limit', window: 'session' }],
     ['a spent week', new Error("429 You've reached your weekly (7-day) usage limit"), { kind: 'limit', window: 'weekly' }],
@@ -46,6 +51,9 @@ const REFUSALS: Array<[string, unknown, KimiFailure | null]> = [
     ['a conversation past the model', new Error('400 Invalid request: exceeded model token limit'), { kind: 'context' }],
     ['a sign-in refused at session/new', new AcpRequestError('session/new', { code: -32000, message: 'Authentication required' }), { kind: 'signed_out' }],
     ['a key refused', new Error('401 The API Key appears to be invalid or may have expired'), { kind: 'signed_out' }],
+    ['a stored sign-in Kimi rejected at refresh', new Error('Stored token for "kimi-code-env-0e4f99c69cc27850" was rejected; re-login required.'), { kind: 'signed_out' }],
+    ['a sign-in with no refresh token left', new AcpRequestError('session/prompt', { code: -32603, message: 'Token for "kimi-code-env-0e4f99c69cc27850" has no refresh_token; re-login required.' }), { kind: 'signed_out' }],
+    ['no sign-in on disk', new Error('No token for "kimi-code-env-0e4f99c69cc27850". Run /login to authenticate.'), { kind: 'signed_out' }],
     ['a busy service, left to the retries', new Error("429 We're receiving too many requests"), null],
     ['an engine overloaded, left to the retries', new Error('429 The engine is currently overloaded, please try again later'), null],
     ['a CLI that died', new Error('Kimi Code stopped: exited with 1'), null],
@@ -55,5 +63,17 @@ const REFUSALS: Array<[string, unknown, KimiFailure | null]> = [
 describe('kimiFailureOf', () => {
     it.each(REFUSALS)('reads %s', (_case, error, failure) => {
         expect(kimiFailureOf(error)).toEqual(failure)
+    })
+})
+
+describe('kimiRetryNotice', () => {
+    const chunk = (text: string) => ({ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text } }) as const
+
+    it('reads the retries Kimi Code announces in the answer, and nothing the model wrote', () => {
+        const notice = '\n\nModel request failed; retrying (attempt 3) · in 2s · provider · Error: Stored token for "kimi-code-env-0e4f99c69cc27850" was rejected; re-login required.'
+        expect(kimiRetryNotice(chunk(notice))).toBe(notice.trim())
+        expect(kimiFailureOf(kimiRetryNotice(chunk(notice)))).toEqual({ kind: 'signed_out' })
+        expect(kimiRetryNotice(chunk('The model request failed earlier, so I retried it.'))).toBeNull()
+        expect(kimiRetryNotice({ sessionUpdate: 'agent_thought_chunk', content: { type: 'text', text: notice } })).toBeNull()
     })
 })

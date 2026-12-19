@@ -1,5 +1,5 @@
 import { isRecord } from '@rerun/contracts'
-import { AcpRequestError, type AcpToolCall } from './acp/client.js'
+import { AcpRequestError, type AcpToolCall, type AcpUpdate } from './acp/client.js'
 import { agyPromptBlocks, type Prompt } from './antigravity-stream.js'
 
 // Kimi Code names a tool of a client MCP server the way Claude does, `mcp__<server>__<tool>` (the
@@ -44,6 +44,9 @@ export type KimiFailure =
 const NO_PLAN = /does not have access to Kimi Code|unable to verify your membership/i
 const MODEL_REFUSED = /does not have access to (?!Kimi Code)\S|supports only \S+ up to \d+K context/i
 const SIGNED_OUT = /authentication required|invalid authentication|api key appears to be invalid|may have expired/i
+// The CLI's own sign-in refused (`OAuthUnauthorizedError`, 2.10.1): its stored token rejected at refresh,
+// or no token at all. It comes in its words whatever the ACP code, and no retry brings the token back.
+const CLI_SIGNED_OUT = /re-login required|run \/login to authenticate|token refresh unauthorized/i
 
 function limitWindowOf(text: string): KimiWindow | null {
     if (!/usage limit/i.test(text)) return null
@@ -52,11 +55,23 @@ function limitWindowOf(text: string): KimiWindow | null {
     return 'session'
 }
 
+// Kimi Code retries a failed model request itself, ten times over about two and a half minutes (2.10.1),
+// and announces each retry as words of the answer: "Model request failed; retrying (attempt 3) · in 2s ·
+// provider · Error: …". The notice is never the model's, and its cause is what a refusal reads from.
+const RETRY_NOTICE = /^\s*Model request failed; retrying \(attempt \d+\)/
+
+export function kimiRetryNotice(update: AcpUpdate): string | null {
+    if (update.sessionUpdate !== 'agent_message_chunk' || !isRecord(update.content) || update.content.type !== 'text') return null
+    const text = typeof update.content.text === 'string' ? update.content.text : ''
+    return RETRY_NOTICE.test(text) ? text.trim() : null
+}
+
 // What Kimi Code refused, when it is one of the refusals Rerun reads (its texts as Kimi documents
 // them and the CLI carries them, 2.10.1). Anything else (a 429 of a busy service, an engine
 // overloaded) goes on in Kimi's words, which the engine already reads as a provider to retry.
 export function kimiFailureOf(error: unknown): KimiFailure | null {
-    const text = error instanceof Error ? error.message : typeof error === 'string' ? error : ''
+    const detail = error instanceof AcpRequestError && error.rpc.data !== undefined ? ` ${JSON.stringify(error.rpc.data)}` : ''
+    const text = (error instanceof Error ? error.message : typeof error === 'string' ? error : '') + detail
     if (/access_terminated_error/i.test(text)) return { kind: 'client_refused' }
     if (/concurrent request limit/i.test(text)) return { kind: 'concurrency' }
     if (NO_PLAN.test(text)) return { kind: 'no_plan' }
@@ -65,6 +80,7 @@ export function kimiFailureOf(error: unknown): KimiFailure | null {
     if (window) return { kind: 'limit', window }
     if (/exceeded model token limit/i.test(text)) return { kind: 'context' }
     if (error instanceof AcpRequestError && error.rpc.code === -32000 && SIGNED_OUT.test(text)) return { kind: 'signed_out' }
+    if (CLI_SIGNED_OUT.test(text)) return { kind: 'signed_out' }
     if (/\b401\b/.test(text) && SIGNED_OUT.test(text)) return { kind: 'signed_out' }
     return null
 }
