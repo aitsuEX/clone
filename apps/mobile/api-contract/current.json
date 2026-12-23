@@ -2391,6 +2391,11 @@
                                             "properties": {
                                                 "config": {
                                                     "properties": {
+                                                        "approvalTasks": {
+                                                            "default": "",
+                                                            "maxLength": 500,
+                                                            "type": "string"
+                                                        },
                                                         "approver": {
                                                             "default": null,
                                                             "nullable": true,

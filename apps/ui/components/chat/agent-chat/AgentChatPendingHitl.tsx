@@ -46,7 +46,7 @@ export function AgentChatPendingHitl({ pending, agentId, agentName, sessionId, b
     return (
         <motion.div key={pending.toolCallId} ref={blockRef} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}>
             {pending.kind === 'question' && <QuestionForm inline ref={questionFormRef} target={{ kind: 'agent', agentId }} questions={pendingQuestions(pending.input)} onSend={reply} onCancel={() => dismiss(pending.toolCallId)} textareaRef={textareaRef} textareaProps={textareaProps} />}
-            {pending.kind === 'approval' && approver !== null && <ActionApprovalBlock inline approvals={pendingApprovals(pending.input)} approver={approver} onSubmit={decisions => send({ text: serializeApprovalDecisions(decisions) })} />}
+            {pending.kind === 'approval' && approver !== null && <ActionApprovalBlock inline approvals={pendingApprovals(pending.input)} approver={approver} onSubmit={(decisions, options) => send({ text: serializeApprovalDecisions(decisions, options) })} />}
             {pending.kind === 'secret' && agentId && <SecretRequestBlock inline agentId={agentId} sessionId={sessionId ?? null} secrets={pendingSecrets(pending.input)} reason={typeof pending.input.reason === 'string' ? pending.input.reason : undefined} onDone={reply} onSkip={() => send({ text: HITL_CANCELLED.secret })} onDismiss={() => dismiss(pending.toolCallId)} />}
             {pending.kind === 'computer' && <ComputerAccessBlock input={pending.input} output={pending.output} coworkerName={agentName} onReply={reply} />}
             {pending.kind === 'computerLink' && <ComputerLinkBlock input={pending.input} coworkerName={agentName} onReply={reply} />}

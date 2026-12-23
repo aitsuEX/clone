@@ -428,14 +428,17 @@ export function findPendingAlert(messages: readonly { role: string; parts: reado
     return { toolCallId: null, message: ALERT_FALLBACK_MESSAGE, held: false }
 }
 
-export function serializeApprovalDecisions(decisions: ApprovalDecision[]): string {
+// The person's standing go-ahead for the rest of one conversation, sent with their approval.
+const NO_MORE_APPROVALS = 'Do not ask for my approval again in this chat: go ahead with the rest on your own.'
+
+export function serializeApprovalDecisions(decisions: ApprovalDecision[], { restOfChat = false }: { restOfChat?: boolean } = {}): string {
     const blocks = decisions.map((item, index) => {
         const status = item.decision === 'approved' ? 'APPROVED' : 'DECLINED'
         const note = item.decision === 'declined' && item.note?.trim() ? `\nReason: ${item.note.trim()}` : ''
         return `${index + 1}. **${status}** — ${item.action}${note}`
     })
 
-    return `Here are my approval decisions:\n\n${blocks.join('\n\n')}\n\nPerform only the approved actions. Do not perform any declined action or attempt any workaround to achieve the same result.`
+    return `Here are my approval decisions:\n\n${blocks.join('\n\n')}\n\nPerform only the approved actions. Do not perform any declined action or attempt any workaround to achieve the same result.${restOfChat ? ` ${NO_MORE_APPROVALS}` : ''}`
 }
 
 // The replies above, read back so the thread can draw what the user decided instead of the prose

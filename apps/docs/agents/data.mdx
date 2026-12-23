@@ -87,6 +87,12 @@ Every coworker of the workspace sees the same tables, so a few rules keep it usa
 
 Rerun records which coworker created each table of the shared database, and the coworkers see it, so ownership is never a guess.
 
+### Published posts
+
+A coworker that writes posts can check a draft before you see it: it compares the wording with what was already published for the same client and says how close the closest one is, in percent. From 60%, it rewrites the draft. Once a post is published, it saves its text in the `published_posts` table of the shared database, so every coworker compares with it.
+
+It compares words, not meaning: the same idea said in other words is not flagged.
+
 ## Files
 
 Files are for deliverables and scratch: a report, a chart, a PDF, an export, a page, some code. Anything with rows belongs in a database instead.

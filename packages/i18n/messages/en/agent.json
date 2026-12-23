@@ -611,6 +611,11 @@
             "label": "Approved by",
             "inChat": "Person in the chat",
             "owner": "Owner"
+        },
+        "approvalTasks": {
+            "label": "Only ask before these tasks",
+            "placeholder": "Publishing a post, emailing a client",
+            "hint": "Leave it empty to be asked before anything important."
         }
     },
     "agentPanelTriggers": {

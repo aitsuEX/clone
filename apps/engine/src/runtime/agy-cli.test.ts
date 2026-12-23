@@ -81,6 +81,15 @@ describe('ensureAgyInstalled', () => {
         expect(fetchMock).toHaveBeenCalledTimes(1)
     })
 
+    it('tries the other addresses of GitHub when the first cannot be reached', async () => {
+        const archive = await archiveOf('#!/bin/sh\necho 1.5.32\n')
+        AGY_SHA256[asset] = archive.sha256
+        const fetchMock = vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new TypeError('fetch failed')).mockRejectedValueOnce(new TypeError('fetch failed')).mockResolvedValue(new Response(new Uint8Array(archive.bytes)))
+        expect(await ensureAgyInstalled()).toBe(installedAgyPath())
+        expect(fetchMock).toHaveBeenCalledTimes(3)
+        expect(fetchMock.mock.calls.map(([, init]) => 'dispatcher' in init!)).toEqual([false, true, true])
+    })
+
     it('refuses an archive whose checksum is not the pinned one, and leaves nothing behind', async () => {
         const archive = await archiveOf('tampered')
         vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(new Uint8Array(archive.bytes)))

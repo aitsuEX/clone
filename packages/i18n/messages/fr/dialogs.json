@@ -301,7 +301,17 @@
         "faceAndSticker": "Visage et sticker",
         "create": "Créer",
         "createNamed": "Créer {name}",
-        "emailLabel": "E-mail"
+        "emailLabel": "E-mail",
+        "approvalsLabel": "Demander une validation",
+        "approvals": {
+            "all": "Avant toute action importante",
+            "some": "Certaines tâches seulement",
+            "none": "Jamais"
+        },
+        "approvalsPlaceholder": "Publier un post, écrire à un client",
+        "backupLabel": "Modèle de secours",
+        "backupWorkspace": "Secours du workspace",
+        "backupRemove": "Retirer le modèle de secours"
     },
     "renameAgent": {
         "title": "Renommer le coworker",
@@ -936,7 +946,9 @@
             "approval": "Validations",
             "publish": "Publication",
             "vault": "Vault",
-            "soul": "Soul"
+            "soul": "Soul",
+            "task": "Tâches",
+            "coworker": "Coworkers"
         },
         "table": {
             "title": "Événements",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "A ajouté {target} au Vault",
             "vaultAppRemoved": "A retiré {target} du Vault",
             "vaultAccessChanged": "A modifié qui peut utiliser {target}",
-            "soulChanged": "A modifié le soul de {target}"
+            "soulChanged": "A modifié le soul de {target}",
+            "taskStarted": "A donné une tâche à {target}",
+            "taskCompleted": "{target} a terminé une tâche",
+            "taskPaused": "{target} a mis une tâche en pause jusqu'au retour de son IA",
+            "taskFailed": "{target} n'a pas pu terminer une tâche",
+            "taskStopped": "Une tâche de {target} a été arrêtée",
+            "coworkerCreated": "A créé {target}",
+            "coworkerChanged": "A modifié les réglages de {target}",
+            "coworkerPaused": "A désactivé {target}",
+            "coworkerResumed": "A réactivé {target}",
+            "coworkerDeleted": "A supprimé {target}"
         }
     },
     "phonePrompt": {

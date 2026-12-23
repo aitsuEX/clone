@@ -301,7 +301,17 @@
         "faceAndSticker": "Yüz ve çıkartma",
         "create": "Oluştur",
         "createNamed": "{name} oluştur",
-        "emailLabel": "E-posta"
+        "emailLabel": "E-posta",
+        "approvalsLabel": "Onay iste",
+        "approvals": {
+            "all": "Önemli her şeyden önce",
+            "some": "Yalnızca bazı görevler",
+            "none": "Asla"
+        },
+        "approvalsPlaceholder": "Gönderi yayınlama, müşteriye e-posta",
+        "backupLabel": "Yedek model",
+        "backupWorkspace": "Çalışma alanının yedekleri",
+        "backupRemove": "Yedek modeli kaldır"
     },
     "renameAgent": {
         "title": "Coworker'ı yeniden adlandır",
@@ -936,7 +946,9 @@
             "approval": "Onaylar",
             "publish": "Yayınlama",
             "vault": "Vault",
-            "soul": "Soul"
+            "soul": "Soul",
+            "task": "Görevler",
+            "coworker": "Coworker'lar"
         },
         "table": {
             "title": "Olaylar",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "{target} Vault'a eklendi",
             "vaultAppRemoved": "{target} Vault'tan kaldırıldı",
             "vaultAccessChanged": "{target} öğesini kimlerin kullanabileceği değiştirildi",
-            "soulChanged": "{target} için Soul düzenlendi"
+            "soulChanged": "{target} için Soul düzenlendi",
+            "taskStarted": "{target} için görev verildi",
+            "taskCompleted": "{target} bir görevi bitirdi",
+            "taskPaused": "{target} bir görevi yapay zekâ limiti sıfırlanana kadar duraklattı",
+            "taskFailed": "{target} bir görevi bitiremedi",
+            "taskStopped": "{target} için bir görev durduruldu",
+            "coworkerCreated": "{target} oluşturuldu",
+            "coworkerChanged": "{target} ayarları değiştirildi",
+            "coworkerPaused": "{target} kapatıldı",
+            "coworkerResumed": "{target} yeniden açıldı",
+            "coworkerDeleted": "{target} silindi"
         }
     },
     "phonePrompt": {

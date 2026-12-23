@@ -195,6 +195,17 @@ describe('dispatchAccountTool', () => {
 
             expect(createAgent).toHaveBeenCalledWith(expect.objectContaining({ workspaceId: WORKSPACE_ID, spaceId: 'box-own', actor: ACTOR }))
         })
+
+        it('writes when it asks for an approval, and refuses a choice it cannot read', async () => {
+            vi.mocked(createAgent).mockResolvedValue({ id: 'agent-new', name: 'Scout', handle: 'scout', disabled_at: null } as never)
+            const create = (approvals: unknown) => dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'create_agent', { name: 'Scout', spaceId: 'box-own', approvals })
+
+            await create({ ask: true, tasks: 'publishing a post' })
+            expect(createAgent).toHaveBeenLastCalledWith(expect.objectContaining({ config: expect.objectContaining({ tools: { requestApproval: true }, approvalTasks: 'publishing a post' }) }))
+            await create({ ask: false })
+            expect(createAgent).toHaveBeenLastCalledWith(expect.objectContaining({ config: expect.objectContaining({ tools: { requestApproval: false }, approvalTasks: '' }) }))
+            await expect(create('never')).rejects.toThrow('approvals must be')
+        })
     })
 
     describe('connectors', () => {
@@ -463,7 +474,7 @@ describe('dispatchAccountTool', () => {
         })
 
         it('names a part get_agent could not read instead of passing it off as empty', async () => {
-            vi.mocked(getAgent).mockResolvedValue({ config: { name: 'scout', displayName: 'Scout', setup: { required: false, completedAt: null }, mcpServers: [] }, soul: 'You are Scout.' } as never)
+            vi.mocked(getAgent).mockResolvedValue({ config: { name: 'scout', displayName: 'Scout', setup: { required: false, completedAt: null }, mcpServers: [], tools: {} }, soul: 'You are Scout.' } as never)
             vi.mocked(listConnections).mockResolvedValue({ connections: [], backups: { backups: [], rerunCreditLastResort: false } } as never)
             vi.mocked(listSkills).mockResolvedValue([])
             vi.mocked(listTriggers).mockResolvedValue([])

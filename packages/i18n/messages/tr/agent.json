@@ -495,6 +495,11 @@
             "label": "Onaylayan",
             "inChat": "Sohbetteki kişi",
             "owner": "Sahip"
+        },
+        "approvalTasks": {
+            "label": "Yalnızca bu görevlerden önce sor",
+            "placeholder": "Gönderi yayınlama, müşteriye e-posta",
+            "hint": "Önemli her şeyden önce sorulması için boş bırakın."
         }
     },
     "agentPanelTriggers": {

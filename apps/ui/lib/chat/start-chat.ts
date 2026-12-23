@@ -1,4 +1,4 @@
-import { ORGANIZATION_AUTHOR_ID, SESSION_ARCHIVED, parseApprovalDecisions, sleep, type MessageAuthor } from '@rerun/contracts'
+import { ORGANIZATION_AUTHOR_ID, SESSION_ARCHIVED, parseApprovalDecisions, parseHitlReply, sleep, type MessageAuthor } from '@rerun/contracts'
 
 import { recordAudit, type AuditAuthor, type AuditBy } from '@/app/api/_services/audit.service'
 import { offersTeamRequests } from '@/lib/brand/connection'
@@ -35,10 +35,14 @@ export async function startChat(conn: EngineConnection, engineAgentId: string, c
 
 const authorOf = (author: MessageAuthor): AuditBy => (author.id === ORGANIZATION_AUTHOR_ID ? { kind: 'organization' } : { kind: 'member', userId: author.id })
 
-// One line of the audit log per action a person approved or denied on a coworker's card.
+// One line of the audit log per action a person approved or denied on a coworker's card, or one for the
+// task they gave it, without what they wrote.
 function recordDecisions(workspaceId: number, engineAgentId: string, text: string, by: AuditAuthor) {
     const decisions = parseApprovalDecisions(text)
-    if (!decisions) return
+    if (!decisions) {
+        if (!parseHitlReply(text)) void recordAudit(workspaceId, by, { action: 'taskStarted', about: { engineAgentId } })
+        return
+    }
     for (const { action, decision } of decisions) {
         void recordAudit(workspaceId, by, { action: decision === 'approved' ? 'actionApproved' : 'actionDenied', target: action, about: { engineAgentId } })
     }

@@ -1,4 +1,4 @@
-import { boxDefaultModelSchema, effortFor, isRecord, MAX_BOX_BACKUPS, MAX_MODEL_ROUTES, modelRouteSchema, providerSchema, RERUN_CONNECTION_ID, sameRoutePick, SELF_IMPROVEMENT_KEYS, TOOL_KEYS, verbositySchema, type BoxRoutes, type ModelRoute, type ReasoningEffort } from '@rerun/contracts'
+import { approvalChoiceSchema, approvalConfig, APPROVAL_TASKS_MAX, boxDefaultModelSchema, effortFor, isRecord, MAX_BOX_BACKUPS, MAX_MODEL_ROUTES, modelRouteSchema, providerSchema, RERUN_CONNECTION_ID, sameRoutePick, SELF_IMPROVEMENT_KEYS, TOOL_KEYS, verbositySchema, type BoxRoutes, type ModelRoute, type ReasoningEffort } from '@rerun/contracts'
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
 
@@ -31,6 +31,13 @@ export function readConfigPatch(args: Record<string, unknown>, pin: ModelPin | u
     }
     if (tools !== undefined) patch.tools = tools
     if (selfImprovement !== undefined) patch.selfImprovement = selfImprovement
+    if (args.approvals !== undefined) {
+        const parsed = approvalChoiceSchema.safeParse(args.approvals)
+        if (!parsed.success) throw new Error(`approvals must be { ask: true or false, tasks?: text of up to ${APPROVAL_TASKS_MAX} characters }.`)
+        const { tools: asked, approvalTasks } = approvalConfig(parsed.data)
+        patch.tools = { ...patch.tools, ...asked }
+        patch.approvalTasks = approvalTasks
+    }
     return patch
 }
 

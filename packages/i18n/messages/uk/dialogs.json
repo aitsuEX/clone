@@ -301,7 +301,17 @@
         "faceAndSticker": "Обличчя і стікер",
         "create": "Створити",
         "createNamed": "Створити {name}",
-        "emailLabel": "Ел. пошта"
+        "emailLabel": "Ел. пошта",
+        "approvalsLabel": "Запитувати погодження",
+        "approvals": {
+            "all": "Перед усім важливим",
+            "some": "Лише деякі завдання",
+            "none": "Ніколи"
+        },
+        "approvalsPlaceholder": "Публікація допису, лист клієнту",
+        "backupLabel": "Резервна модель",
+        "backupWorkspace": "Резерв простору",
+        "backupRemove": "Прибрати резервну модель"
     },
     "renameAgent": {
         "title": "Перейменувати колегу",
@@ -936,7 +946,9 @@
             "approval": "Погодження",
             "publish": "Публікація",
             "vault": "Vault",
-            "soul": "Душа"
+            "soul": "Душа",
+            "task": "Завдання",
+            "coworker": "Колеги"
         },
         "table": {
             "title": "Події",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "Додали до Vault: {target}",
             "vaultAppRemoved": "Вилучили з Vault: {target}",
             "vaultAccessChanged": "Змінили, хто може використовувати {target}",
-            "soulChanged": "Відредагували душу для: {target}"
+            "soulChanged": "Відредагували душу для: {target}",
+            "taskStarted": "Доручили завдання: {target}",
+            "taskCompleted": "{target}: завдання виконано",
+            "taskPaused": "{target}: завдання на паузі до скидання ліміту ШІ",
+            "taskFailed": "{target}: завдання не вдалося виконати",
+            "taskStopped": "{target}: завдання зупинено",
+            "coworkerCreated": "Створили: {target}",
+            "coworkerChanged": "Змінили налаштування: {target}",
+            "coworkerPaused": "Вимкнули: {target}",
+            "coworkerResumed": "Знову ввімкнули: {target}",
+            "coworkerDeleted": "Видалили: {target}"
         }
     },
     "phonePrompt": {

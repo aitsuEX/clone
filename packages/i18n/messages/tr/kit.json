@@ -10,7 +10,8 @@
             "approve": "Onayla",
             "approved": "Onaylandı",
             "waitingFor": "{name} bekleniyor",
-            "onlyApprover": "Yalnızca {name} yanıtlayabilir"
+            "onlyApprover": "Yalnızca {name} yanıtlayabilir",
+            "approveRest": "Onayla ve bu sohbette bir daha sorma"
         },
         "alert": {
             "title": "Bildirim",

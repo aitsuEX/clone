@@ -21,11 +21,21 @@ export const AUDIT_ACTIONS = {
     vaultAppRemoved: 'vault',
     vaultAccessChanged: 'vault',
     soulChanged: 'soul',
+    taskStarted: 'task',
+    taskCompleted: 'task',
+    taskPaused: 'task',
+    taskFailed: 'task',
+    taskStopped: 'task',
+    coworkerCreated: 'coworker',
+    coworkerChanged: 'coworker',
+    coworkerPaused: 'coworker',
+    coworkerResumed: 'coworker',
+    coworkerDeleted: 'coworker',
 } as const
 
 export type AuditAction = keyof typeof AUDIT_ACTIONS
 export type AuditCategory = (typeof AUDIT_ACTIONS)[AuditAction]
-export const AUDIT_CATEGORIES: AuditCategory[] = ['access', 'approval', 'publish', 'vault', 'soul']
+export const AUDIT_CATEGORIES: AuditCategory[] = ['access', 'approval', 'task', 'coworker', 'publish', 'vault', 'soul']
 export const auditActionSchema = z.enum(Object.keys(AUDIT_ACTIONS) as [AuditAction, ...AuditAction[]])
 
 // Where the action came from: the web app, an API key or MCP client, the mobile app, or a coworker's run.

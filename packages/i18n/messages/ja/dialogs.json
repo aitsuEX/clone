@@ -301,7 +301,17 @@
         "faceAndSticker": "顔とステッカー",
         "create": "作成",
         "createNamed": "{name}を作成",
-        "emailLabel": "メール"
+        "emailLabel": "メール",
+        "approvalsLabel": "承認を求める",
+        "approvals": {
+            "all": "重要な操作の前",
+            "some": "一部のタスクのみ",
+            "none": "求めない"
+        },
+        "approvalsPlaceholder": "投稿の公開、顧客へのメール",
+        "backupLabel": "予備モデル",
+        "backupWorkspace": "ワークスペースの予備",
+        "backupRemove": "予備モデルを外す"
     },
     "renameAgent": {
         "title": "コワーカー名を変更",
@@ -936,7 +946,9 @@
             "approval": "承認",
             "publish": "公開",
             "vault": "Vault",
-            "soul": "ソウル"
+            "soul": "ソウル",
+            "task": "タスク",
+            "coworker": "コワーカー"
         },
         "table": {
             "title": "イベント",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "{target}をVaultに追加しました",
             "vaultAppRemoved": "{target}をVaultから削除しました",
             "vaultAccessChanged": "{target}を利用できるユーザーを変更しました",
-            "soulChanged": "{target}のソウルを編集しました"
+            "soulChanged": "{target}のソウルを編集しました",
+            "taskStarted": "{target}にタスクを依頼しました",
+            "taskCompleted": "{target}がタスクを完了しました",
+            "taskPaused": "{target}がAIの上限リセットまでタスクを一時停止しました",
+            "taskFailed": "{target}はタスクを完了できませんでした",
+            "taskStopped": "{target}のタスクが停止されました",
+            "coworkerCreated": "{target}を作成しました",
+            "coworkerChanged": "{target}の設定を変更しました",
+            "coworkerPaused": "{target}をオフにしました",
+            "coworkerResumed": "{target}を再びオンにしました",
+            "coworkerDeleted": "{target}を削除しました"
         }
     },
     "phonePrompt": {

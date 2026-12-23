@@ -65,6 +65,9 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     team_list_triggers: 'webhook',
     team_list_runs: 'history',
     team_get_run: 'history',
+    read_member_record: 'history',
+    check_similar_posts: 'search',
+    save_published_post: 'database',
     ai_status: 'gauge',
 
     schedule_list: 'calendar',

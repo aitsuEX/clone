@@ -10,7 +10,8 @@
             "approve": "Freigeben",
             "approved": "Freigegeben",
             "waitingFor": "Warten auf {name}",
-            "onlyApprover": "Nur {name} kann antworten"
+            "onlyApprover": "Nur {name} kann antworten",
+            "approveRest": "Freigeben und in diesem Chat nicht mehr fragen"
         },
         "alert": {
             "title": "Benachrichtigung",

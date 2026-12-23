@@ -159,7 +159,7 @@ async function readConfig(staging: string, id: string, name: string, displayName
     // says. A pinned display names a screen of the author's machine, and its own backups connections
     // of the author's box. Its approver is a member of the author's workspace.
     return rebindAgentId(
-        { ...parsed, kind: 'user', name, displayName: displayName || parsed.displayName, setup, connectionId: null, provider: null, model: null, effort: null, paidDataAlwaysAllow: false, approver: null, pinnedDisplay: null, backups: null, tools: { ...parsed.tools, createAgent: false } },
+        { ...parsed, kind: 'user', name, displayName: displayName || parsed.displayName, setup, connectionId: null, provider: null, model: null, effort: null, paidDataAlwaysAllow: false, approver: null, approvalTasks: '', pinnedDisplay: null, backups: null, tools: { ...parsed.tools, createAgent: false } },
         id,
     )
 }

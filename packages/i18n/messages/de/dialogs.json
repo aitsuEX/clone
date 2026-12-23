@@ -301,7 +301,17 @@
         "faceAndSticker": "Gesicht und Sticker",
         "create": "Erstellen",
         "createNamed": "{name} erstellen",
-        "emailLabel": "E-Mail"
+        "emailLabel": "E-Mail",
+        "approvalsLabel": "Um Freigabe bitten",
+        "approvals": {
+            "all": "Vor allem Wichtigen",
+            "some": "Nur bei manchen Aufgaben",
+            "none": "Nie"
+        },
+        "approvalsPlaceholder": "Beitrag veröffentlichen, Kunden mailen",
+        "backupLabel": "Ersatzmodell",
+        "backupWorkspace": "Ersatz des Workspace",
+        "backupRemove": "Ersatzmodell entfernen"
     },
     "renameAgent": {
         "title": "Coworker umbenennen",
@@ -936,7 +946,9 @@
             "approval": "Freigaben",
             "publish": "Veröffentlichung",
             "vault": "Vault",
-            "soul": "Soul"
+            "soul": "Soul",
+            "task": "Aufgaben",
+            "coworker": "Coworkers"
         },
         "table": {
             "title": "Ereignisse",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "Hat {target} zum Vault hinzugefügt",
             "vaultAppRemoved": "Hat {target} aus dem Vault entfernt",
             "vaultAccessChanged": "Hat geändert, wer {target} nutzen kann",
-            "soulChanged": "Hat den Soul von {target} bearbeitet"
+            "soulChanged": "Hat den Soul von {target} bearbeitet",
+            "taskStarted": "Neue Aufgabe für {target}",
+            "taskCompleted": "{target} hat eine Aufgabe erledigt",
+            "taskPaused": "{target} pausiert eine Aufgabe bis zum neuen KI-Limit",
+            "taskFailed": "{target} konnte eine Aufgabe nicht erledigen",
+            "taskStopped": "Eine Aufgabe von {target} wurde gestoppt",
+            "coworkerCreated": "Hat {target} erstellt",
+            "coworkerChanged": "Hat die Einstellungen von {target} geändert",
+            "coworkerPaused": "Hat {target} ausgeschaltet",
+            "coworkerResumed": "Hat {target} wieder eingeschaltet",
+            "coworkerDeleted": "Hat {target} gelöscht"
         }
     },
     "phonePrompt": {

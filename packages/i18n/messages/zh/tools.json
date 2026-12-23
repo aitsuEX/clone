@@ -208,7 +208,10 @@
         "remote_screen": "{action, select, look {查看了 #{computer}} click {点击了 #{computer}} double_click {点击了 #{computer}} right_click {点击了 #{computer}} type {在 #{computer} 上输入了} key {在 #{computer} 上按了按键} scroll {在 #{computer} 上滚动了} done {交还了 #{computer} 的屏幕} other {使用了 #{computer} 的屏幕}}",
         "remote_mac_app": "在 #{computer} 上使用了{app, select, reminders {提醒事项} notes {备忘录} messages {信息} mail {邮件} contacts {通讯录} calendar {日历} other {一个应用}}",
         "request_feature": "为 {brand} 团队起草了一份请求",
-        "routine_nothing_new": "没有新内容"
+        "routine_nothing_new": "没有新内容",
+        "read_member_record": "读取审计日志",
+        "check_similar_posts": "与已发布的帖子对比",
+        "save_published_post": "保存已发布的帖子"
     },
     "activities": {
         "shell_exec": "正在运行命令",

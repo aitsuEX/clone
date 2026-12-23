@@ -301,7 +301,17 @@
         "faceAndSticker": "Khuôn mặt và sticker",
         "create": "Tạo",
         "createNamed": "Tạo {name}",
-        "emailLabel": "Email"
+        "emailLabel": "Email",
+        "approvalsLabel": "Xin phê duyệt",
+        "approvals": {
+            "all": "Trước mọi việc quan trọng",
+            "some": "Chỉ một số việc",
+            "none": "Không bao giờ"
+        },
+        "approvalsPlaceholder": "Đăng bài, gửi email cho khách hàng",
+        "backupLabel": "Model dự phòng",
+        "backupWorkspace": "Dự phòng của workspace",
+        "backupRemove": "Bỏ model dự phòng"
     },
     "renameAgent": {
         "title": "Đổi tên coworker",
@@ -936,7 +946,9 @@
             "approval": "Phê duyệt",
             "publish": "Xuất bản",
             "vault": "Vault",
-            "soul": "Soul"
+            "soul": "Soul",
+            "task": "Công việc",
+            "coworker": "Coworker"
         },
         "table": {
             "title": "Sự kiện",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "Đã thêm {target} vào Vault",
             "vaultAppRemoved": "Đã xóa {target} khỏi Vault",
             "vaultAccessChanged": "Đã đổi người có thể dùng {target}",
-            "soulChanged": "Đã chỉnh sửa soul của {target}"
+            "soulChanged": "Đã chỉnh sửa soul của {target}",
+            "taskStarted": "Đã giao việc cho {target}",
+            "taskCompleted": "{target} đã hoàn thành một việc",
+            "taskPaused": "{target} tạm dừng một việc cho đến khi giới hạn AI được đặt lại",
+            "taskFailed": "{target} không thể hoàn thành một việc",
+            "taskStopped": "Một việc của {target} đã bị dừng",
+            "coworkerCreated": "Đã tạo {target}",
+            "coworkerChanged": "Đã thay đổi cài đặt của {target}",
+            "coworkerPaused": "Đã tắt {target}",
+            "coworkerResumed": "Đã bật lại {target}",
+            "coworkerDeleted": "Đã xóa {target}"
         }
     },
     "phonePrompt": {

@@ -10,7 +10,8 @@
             "approve": "לאשר",
             "approved": "אושר",
             "waitingFor": "ממתין ל-{name}",
-            "onlyApprover": "רק {name} יכול/ה להשיב"
+            "onlyApprover": "רק {name} יכול/ה להשיב",
+            "approveRest": "לאשר ולא לשאול שוב בצ'אט הזה"
         },
         "alert": {
             "title": "התראה",

@@ -391,7 +391,17 @@
         "faceAndSticker": "Face and sticker",
         "create": "Create",
         "createNamed": "Create {name}",
-        "emailLabel": "Email"
+        "emailLabel": "Email",
+        "approvalsLabel": "Ask for approval",
+        "approvals": {
+            "all": "Before anything important",
+            "some": "Only some tasks",
+            "none": "Never"
+        },
+        "approvalsPlaceholder": "Publishing a post, emailing a client",
+        "backupLabel": "Backup model",
+        "backupWorkspace": "Workspace backups",
+        "backupRemove": "Remove the backup model"
     },
     "renameAgent": {
         "title": "Rename coworker",
@@ -1026,7 +1036,9 @@
             "approval": "Approvals",
             "publish": "Publishing",
             "vault": "Vault",
-            "soul": "Soul"
+            "soul": "Soul",
+            "task": "Tasks",
+            "coworker": "Coworkers"
         },
         "table": {
             "title": "Events",
@@ -1090,7 +1102,17 @@
             "vaultAppAdded": "Added {target} to the Vault",
             "vaultAppRemoved": "Removed {target} from the Vault",
             "vaultAccessChanged": "Changed who can use {target}",
-            "soulChanged": "Edited the soul of {target}"
+            "soulChanged": "Edited the soul of {target}",
+            "taskStarted": "Gave {target} a task",
+            "taskCompleted": "{target} finished a task",
+            "taskPaused": "{target} paused a task until its AI limit resets",
+            "taskFailed": "{target} could not finish a task",
+            "taskStopped": "A task of {target} was stopped",
+            "coworkerCreated": "Created {target}",
+            "coworkerChanged": "Changed the settings of {target}",
+            "coworkerPaused": "Switched {target} off",
+            "coworkerResumed": "Switched {target} back on",
+            "coworkerDeleted": "Deleted {target}"
         }
     },
     "phonePrompt": {

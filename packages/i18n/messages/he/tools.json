@@ -208,7 +208,10 @@
         "remote_screen": "{action, select, look {הציץ ב-#{computer}} click {לחץ ב-#{computer}} double_click {לחץ ב-#{computer}} right_click {לחץ ב-#{computer}} type {הקליד ב-#{computer}} key {הקיש מקשים ב-#{computer}} scroll {גלל ב-#{computer}} done {החזיר את המסך של #{computer}} other {השתמש במסך של #{computer}}}",
         "remote_mac_app": "השתמש ב{app, select, reminders {תזכורות} notes {פתקים} messages {הודעות} mail {דואר} contacts {אנשי קשר} calendar {לוח שנה} other {אפליקציה}} ב-#{computer}",
         "request_feature": "ניסח בקשה לצוות של {brand}",
-        "routine_nothing_new": "אין חדש"
+        "routine_nothing_new": "אין חדש",
+        "read_member_record": "קריאת יומן הביקורת",
+        "check_similar_posts": "השוואה לפוסטים שפורסמו",
+        "save_published_post": "שמירת פוסט שפורסם"
     },
     "activities": {
         "shell_exec": "מריץ פקודה",

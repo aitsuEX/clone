@@ -10,7 +10,8 @@
             "approve": "Подтвердить",
             "approved": "Подтверждено",
             "waitingFor": "Ожидание: {name}",
-            "onlyApprover": "Ответить может только {name}"
+            "onlyApprover": "Ответить может только {name}",
+            "approveRest": "Подтвердить и больше не спрашивать в этом чате"
         },
         "alert": {
             "title": "Уведомление",

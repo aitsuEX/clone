@@ -26,11 +26,16 @@ const SETUP_FIELDS: Record<string, string> = {
 const VERBOSITY = 'minimal | concise | normal (default) | detailed: how long its answers are, never how much it works.'
 const IMAGE_ID = "Only under an organization's own brand: the id of an image of its library."
 
+const APPROVALS = "The user's own answer on approvals: ask false for never; tasks only when they named the ones to ask about."
+const BACKUPS_AT_CREATION = 'Its own backup models, { connectionId, model } pairs in order, when the user gave an order for this coworker. Left out, it follows the workspace chain.'
+
 const OVERRIDES: Readonly<Record<string, Override>> = {
     create_agent: {
         description:
-            'Create a coworker. soul, its system prompt in markdown, is the field that matters most: write it properly. Its model and effort can be set in the same call. It gets every capability: switch one off with update_agent_capabilities only when the user explicitly asks.',
+            'Create a coworker. soul, its system prompt in markdown, is the field that matters most: write it properly. Its model and effort can be set in the same call. It gets every capability: switch one off with update_agent_capabilities only when the user explicitly asks. Unless the user already said it, first ask them with ask_user whether this coworker needs their approval: before everything important, before some tasks only (which ones), or never. Never choose for them.',
         fields: {
+            approvals: APPROVALS,
+            backups: BACKUPS_AT_CREATION,
             connectors: 'Catalog slugs to declare on it (see attach_connector).',
             ...MODEL_PIN_FIELDS,
             verbosity: VERBOSITY,
@@ -50,6 +55,7 @@ const OVERRIDES: Readonly<Record<string, Override>> = {
             ...MODEL_PIN_FIELDS,
             backups:
                 "Its own backup models, { connectionId, model } pairs from list_ai_connections, used in order once its subscription hits its limit: [] for none, null to follow the workspace chain. Asked for one coworker's backups, set these rather than the workspace chain, and report the chain the answer gives back.",
+            approvals: `${APPROVALS} Only when they ask to change it.`,
             verbosity: VERBOSITY,
             imageId: `${IMAGE_ID} null for its initials.`,
             ...SETUP_FIELDS,
@@ -145,6 +151,8 @@ function withoutFieldsApart(def: ForemanToolDef): ForemanToolDef {
     if (!apart) return def
     const schema = structuredClone(def.inputSchema) as Schema
     for (const field of apart) delete schema.properties?.[field]
+    // The Chief of Staff speaks with the user, so it always has their answer; an API client may not.
+    if (def.name === 'create_agent') schema.required = [...((schema.required as string[] | undefined) ?? []), 'approvals']
     return { ...def, inputSchema: schema }
 }
 

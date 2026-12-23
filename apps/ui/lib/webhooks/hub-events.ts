@@ -1,6 +1,7 @@
-import { isRecord, parseHitlReply, webhookEventOfReply, type MessageAuthor } from '@rerun/contracts'
+import { PLAN_LIMIT_REASON, isRecord, parseHitlReply, webhookEventOfReply, type MessageAuthor } from '@rerun/contracts'
 
 import { coworkerRowIdsOf, workspaceActor } from '@/app/api/_auth/access'
+import { auditByOfCaller, recordAudit, type AuditEntry } from '@/app/api/_services/audit.service'
 
 import type { Database } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -88,9 +89,21 @@ export function brainProposalPayload(proposal: { id: string; slug: string; mode:
 
 type CoworkerChange = 'coworker.created' | 'coworker.updated' | 'coworker.paused' | 'coworker.resumed'
 
+const AUDITED_CHANGES: Record<CoworkerChange, AuditEntry['action']> = { 'coworker.created': 'coworkerCreated', 'coworker.updated': 'coworkerChanged', 'coworker.paused': 'coworkerPaused', 'coworker.resumed': 'coworkerResumed' }
+
+// The audit log keeps what a person or a coworker did, never what the plan did, and a soul has its own line there.
+async function auditCoworkerChange(agentId: string, type: CoworkerChange, change: Record<string, unknown>): Promise<void> {
+    if (change.reason === PLAN_LIMIT_REASON || change.reason === 'plan') return
+    const fields = Array.isArray(change.fields) ? change.fields.filter(field => field !== 'soul') : null
+    if (fields?.length === 0) return
+    const agent = await coworkerRow({ id: agentId })
+    if (agent) await recordAudit(agent.workspace_id, auditByOfCaller(undefined), { action: AUDITED_CHANGES[type], about: { agentId }, ...(fields ? { after: fields.join(', ') } : {}) })
+}
+
 // Something done to a coworker itself: built, renamed, moved, switched off or on. `change` says what
 // changed or why.
 export function emitCoworkerChange(agentId: string, type: CoworkerChange, change: Record<string, unknown> = {}): Promise<void> {
+    void auditCoworkerChange(agentId, type, change).catch(err => console.error('[audit] a change to a coworker was not written', err))
     return emitCoworkerEvent(agentId, { type, dedupKey: `agent:${agentId}:${type}:${Date.now()}`, data: (origin, id) => ({ coworker: { url: coworkerUrl(origin, id) }, change }) })
 }
 
@@ -98,6 +111,7 @@ export function emitCoworkerChange(agentId: string, type: CoworkerChange, change
 // the webhooks that follow it too, then the coworker leaves their list: a webhook left with nobody to
 // follow is paused rather than widened to every coworker behind its admins' back.
 export async function emitCoworkerDeleted(workspaceId: number, agent: { id: string; name: string }): Promise<void> {
+    void recordAudit(workspaceId, auditByOfCaller(undefined), { action: 'coworkerDeleted', target: agent.name })
     await emitWebhookEvent(workspaceId, { type: 'coworker.deleted', agentId: agent.id, coworker: agent, dedupKey: `agent:${agent.id}:deleted`, data: {} })
     try {
         const supabase = createServiceRoleClient()

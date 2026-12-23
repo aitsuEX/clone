@@ -1,6 +1,6 @@
 {
-    "systemChars": 23195,
-    "toolsChars": 42840,
+    "systemChars": 23201,
+    "toolsChars": 45003,
     "sections": {
         "identity": 693,
         "vocabulary": 1448,
@@ -21,8 +21,8 @@
         "language": 1457,
         "shared_conversation": 406,
         "company_brain": 261,
-        "current_time": 645,
-        "now": 71
+        "current_time": 648,
+        "now": 74
     },
     "tools": {
         "fs_read": 312,
@@ -48,6 +48,8 @@
         "shared_db_query": 822,
         "shared_db_execute": 1470,
         "shared_db_schema": 373,
+        "check_similar_posts": 658,
+        "save_published_post": 550,
         "brain_search": 931,
         "brain_read": 741,
         "brain_write": 1396,
@@ -61,6 +63,7 @@
         "team_list_triggers": 387,
         "team_list_runs": 579,
         "team_get_run": 556,
+        "read_member_record": 822,
         "join_meeting": 1720,
         "meeting_chat_send": 377,
         "leave_meeting": 234,
@@ -70,7 +73,7 @@
         "table_view_delete": 500,
         "card_file": 987,
         "ask_user": 1514,
-        "request_approval": 1007,
+        "request_approval": 1140,
         "suggest_service": 1517,
         "request_secret": 1488,
         "request_computer_link": 1052,

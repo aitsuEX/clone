@@ -495,6 +495,11 @@
             "label": "Người phê duyệt",
             "inChat": "Người trong cuộc trò chuyện",
             "owner": "Chủ sở hữu"
+        },
+        "approvalTasks": {
+            "label": "Chỉ hỏi trước các việc này",
+            "placeholder": "Đăng bài, gửi email cho khách hàng",
+            "hint": "Để trống để được hỏi trước mọi việc quan trọng."
         }
     },
     "agentPanelTriggers": {

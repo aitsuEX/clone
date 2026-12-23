@@ -10,7 +10,8 @@
             "approve": "Phê duyệt",
             "approved": "Đã phê duyệt",
             "waitingFor": "Đang chờ {name}",
-            "onlyApprover": "Chỉ {name} mới có thể trả lời"
+            "onlyApprover": "Chỉ {name} mới có thể trả lời",
+            "approveRest": "Phê duyệt và không hỏi lại trong chat này"
         },
         "alert": {
             "title": "Thông báo",

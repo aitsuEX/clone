@@ -301,7 +301,17 @@
         "faceAndSticker": "Volto e sticker",
         "create": "Crea",
         "createNamed": "Crea {name}",
-        "emailLabel": "Email"
+        "emailLabel": "Email",
+        "approvalsLabel": "Chiedi l'approvazione",
+        "approvals": {
+            "all": "Prima di ogni cosa importante",
+            "some": "Solo alcune attività",
+            "none": "Mai"
+        },
+        "approvalsPlaceholder": "Pubblicare un post, scrivere a un cliente",
+        "backupLabel": "Modello di riserva",
+        "backupWorkspace": "Riserve del workspace",
+        "backupRemove": "Rimuovi il modello di riserva"
     },
     "renameAgent": {
         "title": "Rinomina coworker",
@@ -936,7 +946,9 @@
             "approval": "Approvazioni",
             "publish": "Pubblicazione",
             "vault": "Vault",
-            "soul": "Soul"
+            "soul": "Soul",
+            "task": "Attività",
+            "coworker": "Coworker"
         },
         "table": {
             "title": "Eventi",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "Ha aggiunto {target} al Vault",
             "vaultAppRemoved": "Ha rimosso {target} dal Vault",
             "vaultAccessChanged": "Ha cambiato chi può usare {target}",
-            "soulChanged": "Ha modificato il soul di {target}"
+            "soulChanged": "Ha modificato il soul di {target}",
+            "taskStarted": "Ha dato un'attività a {target}",
+            "taskCompleted": "{target} ha completato un'attività",
+            "taskPaused": "{target} ha un'attività in pausa fino al reset del limite IA",
+            "taskFailed": "{target} non ha completato un'attività",
+            "taskStopped": "Un'attività di {target} è stata interrotta",
+            "coworkerCreated": "Ha creato {target}",
+            "coworkerChanged": "Ha modificato le impostazioni di {target}",
+            "coworkerPaused": "Ha disattivato {target}",
+            "coworkerResumed": "Ha riattivato {target}",
+            "coworkerDeleted": "Ha eliminato {target}"
         }
     },
     "phonePrompt": {

@@ -1,3 +1,4 @@
+import type { AuditAction } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { RETIRED_NOTIFICATION_KIND, type NotificationKind, type NotificationPayload } from '@/lib/engine/types'
 
@@ -61,6 +62,14 @@ export function isCancelled(notification: Pick<StoredNotification, 'metadata'>):
 // A run that went to its end without failing: neither stopped by someone nor paused on its plan.
 export function endsWell(notification: Pick<StoredNotification, 'event' | 'kind' | 'metadata'>): boolean {
     return isRunCompletion(notification.event) && notification.kind === 'done' && !isCancelled(notification) && !limitResumesAt(notification)
+}
+
+// How a task ended, as the audit log names it. A routine that found nothing new did no task.
+export function taskEndOf(notification: Pick<StoredNotification, 'event' | 'kind' | 'metadata'>): AuditAction | null {
+    if (!isRunCompletion(notification.event) || isNothingNew(notification) || isQuietCompletion(notification)) return null
+    if (isCancelled(notification)) return 'taskStopped'
+    if (limitResumesAt(notification)) return 'taskPaused'
+    return notification.kind === 'done' ? 'taskCompleted' : notification.kind === 'error' ? 'taskFailed' : null
 }
 
 export function completionStatus(notification: StoredNotification): SessionStatus | null {

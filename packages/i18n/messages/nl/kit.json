@@ -10,7 +10,8 @@
             "approve": "Goedkeuren",
             "approved": "Goedgekeurd",
             "waitingFor": "Wachten op {name}",
-            "onlyApprover": "Alleen {name} kan antwoorden"
+            "onlyApprover": "Alleen {name} kan antwoorden",
+            "approveRest": "Goedkeuren en niet meer vragen in deze chat"
         },
         "alert": {
             "title": "Melding",

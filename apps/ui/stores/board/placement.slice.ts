@@ -15,14 +15,14 @@ import { refusalText, translated } from '@/lib/i18n/toast-text'
 import { clearPendingKickoff, readPendingKickoff, readPendingKickoffs, savePendingKickoff, type PendingKickoff } from '@/lib/onboarding/pending-kickoff'
 import { reportDuplicate, reportInstall, reportShareInstall } from '@/lib/templates/install-feedback'
 import { track } from '@rerun/analytics/client'
-import type { CoworkerLook, PinnedModel } from '@rerun/contracts'
+import type { ApprovalChoice, BoxDefaultModel, CoworkerLook, PinnedModel } from '@rerun/contracts'
 import { toast } from 'sonner'
 import { boardDb, canInBoxes, refuseGesture, type BoardSlice, type BoardState } from './shared'
 
 // A coworker waiting to be placed: the dialog collects these fields, then the board enters placement
 // mode. The coworker is only created (engine + database) on the drop, once its Box is read off the tile.
 // `emailLocalPart`: the address picked in the New coworker dialog.
-export type PendingAgentDraft = { name: string; description?: string; look?: CoworkerLook; serviceSlugs: string[]; kickoff?: string; model?: PinnedModel; emailLocalPart?: string }
+export type PendingAgentDraft = { name: string; description?: string; look?: CoworkerLook; serviceSlugs: string[]; kickoff?: string; model?: PinnedModel; backup?: BoxDefaultModel; approval?: ApprovalChoice; emailLocalPart?: string }
 
 // What the placement puts down: a coworker started from scratch, the coworkers a template captured,
 // the single coworker a share link carries, or a copy of one.
@@ -151,7 +151,7 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
     try {
         if (source.kind === 'scratch') {
             const draft = source.draft
-            const res = await createAgentWithSetupAction({ serviceSlugs: draft.serviceSlugs, name: draft.name, description: draft.description, look: draft.look, workspaceId: space.workspace_id as number, spaceId: space.id, col: position?.col, row: position?.row, model: draft.model, emailLocalPart: draft.emailLocalPart })
+            const res = await createAgentWithSetupAction({ serviceSlugs: draft.serviceSlugs, name: draft.name, description: draft.description, look: draft.look, workspaceId: space.workspace_id as number, spaceId: space.id, col: position?.col, row: position?.row, model: draft.model, backup: draft.backup, approval: draft.approval, emailLocalPart: draft.emailLocalPart })
             if (!res.ok) {
                 toast.error(translated('builder.boardToasts.addFailed'), { description: refusalText(res) })
                 return

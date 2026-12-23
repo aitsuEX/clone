@@ -32,6 +32,8 @@ describe('the account tools the Chief of Staff is handed', () => {
         for (const name of FOREMAN_OVERRIDDEN_TOOL_NAMES) {
             const expected = withoutDescriptions(original(name).inputSchema) as { properties: Record<string, unknown> }
             for (const field of FIELDS_APART[name] ?? []) delete expected.properties[field]
+            // It always has the user in front of it to ask: only an API client may leave the approvals out.
+            if (name === 'create_agent') Object.assign(expected, { required: ['name', 'approvals'] })
             expect(withoutDescriptions(sent(name).inputSchema), name).toEqual(expected)
         }
     })

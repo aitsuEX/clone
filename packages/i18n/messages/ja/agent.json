@@ -495,6 +495,11 @@
             "label": "承認者",
             "inChat": "チャットの相手",
             "owner": "オーナー"
+        },
+        "approvalTasks": {
+            "label": "次のタスクの前だけ確認する",
+            "placeholder": "投稿の公開、顧客へのメール",
+            "hint": "空欄にすると、重要な操作の前に必ず確認します。"
         }
     },
     "agentPanelTriggers": {

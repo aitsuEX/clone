@@ -23,6 +23,7 @@ import { sitsInABox } from '@/lib/agents/in-box'
 import { workspaceTimezoneFor } from '@/app/api/_services/agent-timezone.service'
 import { coworkerLanguageFor } from '@/app/api/_services/coworker-language.service'
 import { syncCoworkerBoxes } from '@/app/api/_services/coworker-box.service'
+import { requestTimeZone } from '@/lib/i18n/request-locale'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
 import { sanitizeIdentifier } from '@/lib/utils'
@@ -224,7 +225,7 @@ export async function createAgent(params: CreateAgentParams) {
     // returns its canonical id. We mirror only what the grid UI needs. The engine
     // stores the handle as config.name (mention/resolution key); the free display
     // name goes to displayName (used in the SOUL prompt).
-    const [language, timezone] = await Promise.all([config?.language ?? coworkerLanguageFor(supabase, workspaceId), config?.timezone ?? workspaceTimezoneFor(supabase, workspaceId)])
+    const [language, timezone] = await Promise.all([config?.language ?? coworkerLanguageFor(supabase, workspaceId), config?.timezone ?? workspaceTimezoneFor(supabase, workspaceId).then(zone => zone ?? requestTimeZone().catch(() => null))])
     const detail = await engineCreateAgent(conn, {
         config: { ...config, name: handle, displayName: name, description: description || undefined, enabled, ...(language ? { language } : {}), ...(timezone ? { timezone } : {}) },
         soul: soulMd || undefined,

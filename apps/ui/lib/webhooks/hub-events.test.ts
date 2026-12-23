@@ -3,15 +3,17 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const mocks = vi.hoisted(() => ({
     emitWebhookEvent: vi.fn(),
     coworkerRowIdsOf: vi.fn(),
+    recordAudit: vi.fn(async () => {}),
 }))
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: vi.fn(), selectMaybeSingle: async () => ({ data: { id: 'row-bob', workspace_id: 1, kind: 'agent' } }) }))
 vi.mock('@/app/api/_auth/access', () => ({ coworkerRowIdsOf: mocks.coworkerRowIdsOf, workspaceActor: (workspaceId: number) => ({ kind: 'workspace', workspaceId }) }))
+vi.mock('@/app/api/_services/audit.service', () => ({ recordAudit: mocks.recordAudit, auditByOfCaller: () => 'caller' }))
 vi.mock('./emit', () => ({ emitWebhookEvent: mocks.emitWebhookEvent, lastStateEvent: vi.fn(), stateDedupKey: vi.fn(), workspaceHasWebhooks: async () => true }))
 vi.mock('./payload', async importOriginal => ({ ...(await importOriginal<typeof import('./payload')>()), webhookOrigin: async () => 'https://app.test' }))
 
-const { emitEngineWebhook } = await import('./hub-events')
+const { emitCoworkerChange, emitEngineWebhook } = await import('./hub-events')
 
 const started = (starter: Record<string, unknown>) => ({ event: 'agent.run.started' as const, agentId: 'engine-bob', sessionId: 'session-b', runId: 'run-b', message: String(starter.kind), source: 'chat', metadata: { starter } })
 const sentStarter = () => (mocks.emitWebhookEvent.mock.calls[0][1] as { data: { run: { starter: unknown } } }).data.run.starter
@@ -39,5 +41,20 @@ describe('run.started', () => {
         await emitEngineWebhook(1, started({ kind: 'person', id: 'user-1' }))
         expect(mocks.coworkerRowIdsOf).not.toHaveBeenCalled()
         expect(sentStarter()).toEqual({ kind: 'person', id: 'user-1' })
+    })
+})
+
+describe('the audit log of a coworker', () => {
+    beforeEach(() => mocks.recordAudit.mockClear())
+
+    it('keeps what was changed, by whoever made the call', async () => {
+        await emitCoworkerChange('row-bob', 'coworker.updated', { fields: ['soul', 'approvalTasks'] })
+        await vi.waitFor(() => expect(mocks.recordAudit).toHaveBeenCalledWith(1, 'caller', { action: 'coworkerChanged', about: { agentId: 'row-bob' }, after: 'approvalTasks' }))
+    })
+
+    it('leaves out the plan and a soul alone, which has its own line', async () => {
+        await emitCoworkerChange('row-bob', 'coworker.paused', { reason: 'plan_limit' })
+        await emitCoworkerChange('row-bob', 'coworker.updated', { fields: ['soul'] })
+        expect(mocks.recordAudit).not.toHaveBeenCalled()
     })
 })

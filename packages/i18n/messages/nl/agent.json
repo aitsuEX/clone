@@ -495,6 +495,11 @@
             "label": "Goedgekeurd door",
             "inChat": "Persoon in de chat",
             "owner": "Eigenaar"
+        },
+        "approvalTasks": {
+            "label": "Alleen vragen voor deze taken",
+            "placeholder": "Een post publiceren, een klant mailen",
+            "hint": "Laat leeg om gevraagd te worden voor alles wat belangrijk is."
         }
     },
     "agentPanelTriggers": {

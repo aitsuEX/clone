@@ -41,7 +41,7 @@ export function useStartPendingAgent() {
             // The agent lands where the user dropped it on the ghost block, rebased onto the Space just
             // claimed. With no anchor (a draft from before placement), the server chooses.
             const anchor = draft.offset ? rebaseOffset(draft.offset, claim) : undefined
-            const res = await createAgentWithSetupAction({ name: draft.name, description: draft.description, look: draft.look, serviceSlugs: draft.serviceSlugs, workspaceId: workspace.id, spaceId: claim.spaceId, col: anchor?.col, row: anchor?.row, model: draft.model, emailLocalPart: draft.emailLocalPart })
+            const res = await createAgentWithSetupAction({ name: draft.name, description: draft.description, look: draft.look, serviceSlugs: draft.serviceSlugs, workspaceId: workspace.id, spaceId: claim.spaceId, col: anchor?.col, row: anchor?.row, model: draft.model, backup: draft.backup, approval: draft.approval, emailLocalPart: draft.emailLocalPart })
             if (!res.ok) {
                 toast.error(t('startCoworkerFailed'), { description: errorText(res) })
                 // Taken while the draft was parked: the next try draws an address rather than failing again.

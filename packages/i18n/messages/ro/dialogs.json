@@ -301,7 +301,17 @@
         "faceAndSticker": "Chip și abțibild",
         "create": "Creați",
         "createNamed": "Creați {name}",
-        "emailLabel": "E-mail"
+        "emailLabel": "E-mail",
+        "approvalsLabel": "Cere aprobarea",
+        "approvals": {
+            "all": "Înainte de orice lucru important",
+            "some": "Doar unele sarcini",
+            "none": "Niciodată"
+        },
+        "approvalsPlaceholder": "Publicarea unei postări, un email către client",
+        "backupLabel": "Model de rezervă",
+        "backupWorkspace": "Rezervele spațiului",
+        "backupRemove": "Eliminați modelul de rezervă"
     },
     "renameAgent": {
         "title": "Redenumiți coworkerul",
@@ -936,7 +946,9 @@
             "approval": "Aprobări",
             "publish": "Publicare",
             "vault": "Vault",
-            "soul": "Suflet"
+            "soul": "Suflet",
+            "task": "Sarcini",
+            "coworker": "Coworkeri"
         },
         "table": {
             "title": "Evenimente",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "A adăugat {target} în Vault",
             "vaultAppRemoved": "A eliminat {target} din Vault",
             "vaultAccessChanged": "A schimbat cine poate folosi {target}",
-            "soulChanged": "A editat sufletul pentru {target}"
+            "soulChanged": "A editat sufletul pentru {target}",
+            "taskStarted": "A dat o sarcină pentru {target}",
+            "taskCompleted": "{target} a terminat o sarcină",
+            "taskPaused": "{target} a pus o sarcină în pauză până la resetarea limitei AI",
+            "taskFailed": "{target} nu a putut termina o sarcină",
+            "taskStopped": "O sarcină a lui {target} a fost oprită",
+            "coworkerCreated": "A creat {target}",
+            "coworkerChanged": "A schimbat setările pentru {target}",
+            "coworkerPaused": "A dezactivat {target}",
+            "coworkerResumed": "A reactivat {target}",
+            "coworkerDeleted": "A șters {target}"
         }
     },
     "phonePrompt": {

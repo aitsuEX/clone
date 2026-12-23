@@ -11,7 +11,7 @@ import { isModelEnabled, isUsable, modelName, type RerunCredit } from '@/lib/eng
 import type { BoxBackupModels, BoxConnection, BoxDefault } from '@/lib/engine/types'
 import { ChevronRightIcon, ChevronDownIcon, ChevronUpIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { MAX_BOX_BACKUPS } from '@rerun/contracts'
+import { MAX_BOX_BACKUPS, RERUN_CONNECTION_ID } from '@rerun/contracts'
 import { Badge, PanelSection } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
@@ -26,13 +26,15 @@ export type CoworkerBackupsProps = {
     main: BoxDefault
     credit: RerunCredit
     onChange: (next: BoxDefault[] | null) => void
+    // The first backup becomes the main model, and the main model the first backup.
+    onSwapMain: () => void
     // Left out for whoever cannot edit the workspace chain: only an admin reaches AI providers.
     onOpenWorkspaceChain?: () => void
     readOnlyReason?: string
 }
 
 // The whole way a run takes, from the coworker's own model down to the Rerun credit, as one path.
-export function CoworkerBackups({ connections, workspace, own, main, credit, onChange, onOpenWorkspaceChain, readOnlyReason }: CoworkerBackupsProps) {
+export function CoworkerBackups({ connections, workspace, own, main, credit, onChange, onSwapMain, onOpenWorkspaceChain, readOnlyReason }: CoworkerBackupsProps) {
     const t = useTranslations('agent.coworkerBackups')
     const { name: brandName } = useBrand()
     const mainName = modelName(main.connectionId, main.model, brandName, connections)
@@ -41,6 +43,9 @@ export function CoworkerBackups({ connections, workspace, own, main, credit, onC
     const mainSource = connections.find(c => c.id === main.connectionId)
     const taken = new Set([pickKey(main), ...chain.map(pickKey)])
     const addReason = readOnlyReason ?? (chain.length >= MAX_BOX_BACKUPS ? t('path.full', { max: MAX_BOX_BACKUPS }) : backupModelsLeft(connections, credit, taken) ? undefined : t('path.noneLeft'))
+    const first = connections.find(c => c.id === chain[0]?.connectionId)
+    // The Rerun credit is never a backup, and a first backup that cannot run would stop the coworker.
+    const canSwapMain = main.connectionId !== RERUN_CONNECTION_ID && !!first && isUsable(first, credit) && isModelEnabled(first, chain[0].model)
     const move = (index: number, by: -1 | 1) => onChange(swapBackups(chain, index, by))
 
     return (
@@ -53,7 +58,18 @@ export function CoworkerBackups({ connections, workspace, own, main, credit, onC
             }
         >
             <ol className="flex flex-col">
-                <PathStep provider={mainSource?.provider ?? 'rerun'} title={mainName} description={t('path.main')} />
+                <PathStep
+                    provider={mainSource?.provider ?? 'rerun'}
+                    title={mainName}
+                    description={t('path.main')}
+                    actions={
+                        follows || chain.length === 0 ? undefined : (
+                            <RowButton label={t('path.moveDown', { model: mainName })} readOnlyReason={readOnlyReason} disabled={!canSwapMain} onClick={onSwapMain}>
+                                <ChevronDownIcon className="size-3.5" />
+                            </RowButton>
+                        )
+                    }
+                />
                 {chain.map((step, index) => {
                     const source = connections.find(c => c.id === step.connectionId)
                     const ready = !!source && isUsable(source, credit) && isModelEnabled(source, step.model)
@@ -68,7 +84,7 @@ export function CoworkerBackups({ connections, workspace, own, main, credit, onC
                             actions={
                                 follows ? undefined : (
                                     <>
-                                        <RowButton label={t('path.moveUp', { model: name })} readOnlyReason={readOnlyReason} disabled={index === 0} onClick={() => move(index, -1)}>
+                                        <RowButton label={t('path.moveUp', { model: name })} readOnlyReason={readOnlyReason} disabled={index === 0 && !canSwapMain} onClick={() => (index === 0 ? onSwapMain() : move(index, -1))}>
                                             <ChevronUpIcon className="size-3.5" />
                                         </RowButton>
                                         <RowButton label={t('path.moveDown', { model: name })} readOnlyReason={readOnlyReason} disabled={index === chain.length - 1} onClick={() => move(index, 1)}>

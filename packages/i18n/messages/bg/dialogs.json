@@ -301,7 +301,17 @@
         "faceAndSticker": "Лице и стикер",
         "create": "Създаване",
         "createNamed": "Създаване на {name}",
-        "emailLabel": "Имейл"
+        "emailLabel": "Имейл",
+        "approvalsLabel": "Иска одобрение",
+        "approvals": {
+            "all": "Преди всичко важно",
+            "some": "Само за някои задачи",
+            "none": "Никога"
+        },
+        "approvalsPlaceholder": "Публикуване на пост, имейл до клиент",
+        "backupLabel": "Резервен модел",
+        "backupWorkspace": "Резерви на пространството",
+        "backupRemove": "Премахване на резервния модел"
     },
     "renameAgent": {
         "title": "Преименуване на колега",
@@ -936,7 +946,9 @@
             "approval": "Одобрения",
             "publish": "Публикуване",
             "vault": "Vault",
-            "soul": "Душа"
+            "soul": "Душа",
+            "task": "Задачи",
+            "coworker": "Колеги"
         },
         "table": {
             "title": "Събития",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "Добави {target} във Vault",
             "vaultAppRemoved": "Премахна {target} от Vault",
             "vaultAccessChanged": "Промени кой може да ползва {target}",
-            "soulChanged": "Редактира душата на {target}"
+            "soulChanged": "Редактира душата на {target}",
+            "taskStarted": "Възложи задача на {target}",
+            "taskCompleted": "{target} завърши задача",
+            "taskPaused": "{target} постави задача на пауза до нулирането на лимита на AI",
+            "taskFailed": "{target} не успя да завърши задача",
+            "taskStopped": "Задача на {target} беше спряна",
+            "coworkerCreated": "Създаде {target}",
+            "coworkerChanged": "Промени настройките на {target}",
+            "coworkerPaused": "Изключи {target}",
+            "coworkerResumed": "Включи отново {target}",
+            "coworkerDeleted": "Изтри {target}"
         }
     },
     "phonePrompt": {

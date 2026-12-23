@@ -116,6 +116,25 @@ describe('NewCoworkerDialog', { timeout: 20_000 }, () => {
         expect(created[0].look).toMatchObject({ eyes: expect.any(String), mouth: expect.any(String), color: expect.any(String) })
     })
 
+    it('asks when the coworker needs an approval, and waits for the tasks', async () => {
+        const created = await mount({ boxId: 'sales' })
+        await typeName('Ada')
+        await pickBox('Only some tasks')
+        expect(button('Create Ada')!.disabled).toBe(true)
+        const tasks = document.querySelector<HTMLInputElement>('input[aria-label="Only some tasks"]')!
+        await act(async () => {
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(tasks, ' Publishing a post ')
+            tasks.dispatchEvent(new Event('input', { bubbles: true }))
+        })
+        await click('Create Ada')
+        await pickBox('Never')
+        await click('Create Ada')
+        expect(created.map(coworker => coworker.approval)).toEqual([
+            { ask: true, tasks: 'Publishing a post' },
+            { ask: false, tasks: '' },
+        ])
+    })
+
     it('wears the colour picked in the short row', async () => {
         const created = await mount({ boxId: 'sales' })
         await click('Orange')

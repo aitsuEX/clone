@@ -1,11 +1,13 @@
 'use client'
 
-import type { PinnedModel } from '@rerun/contracts'
+import type { BoxDefaultModel, PinnedModel } from '@rerun/contracts'
 import { useCoworkerPortraits } from '@rerun/ui/inbox'
 import { useEffect, useMemo, useState } from 'react'
 
 import { checkCoworkerAddressAction, newCoworkerAddressDomainAction } from '@/app/api/_actions/coworker-email.actions'
 import { NewCoworkerDialog, type NewCoworker, type NewCoworkerAddress, type NewCoworkerBox } from '@/components/dialogs/new-agent/NewCoworkerDialog'
+import { pickKey } from '@/components/connections/DefaultModelPicker'
+import { NewAgentBackupPicker } from '@/components/dialogs/new-agent/NewAgentBackupPicker'
 import { NewAgentModelPicker } from '@/components/dialogs/new-agent/NewAgentModelPicker'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useCanInSpace, useSpaceIdsWhereCan } from '@/hooks/useBoxAccess'
@@ -25,13 +27,22 @@ export function NewAgentDialog({ open, onOpenChange, onBrowseTemplates, spaceId 
     const { address, pending: addressPending } = useNewCoworkerAddress(open)
     // Reset with the dialog, however it closes: the next coworker starts again on the workspace default.
     const [model, setModel] = useState<PinnedModel | null>(null)
+    const [backup, setBackup] = useState<BoxDefaultModel | null>(null)
 
+    const pickModel = (next: PinnedModel | null) => {
+        setModel(next)
+        // A model never backs itself up.
+        if (next && backup && pickKey(next) === pickKey(backup)) setBackup(null)
+    }
     const change = (next: boolean) => {
-        if (!next) setModel(null)
+        if (!next) {
+            setModel(null)
+            setBackup(null)
+        }
         onOpenChange(next)
     }
     const create = (coworker: NewCoworker) => {
-        startScratchAgent(coworker, model ?? undefined)
+        startScratchAgent(coworker, model ?? undefined, backup ?? undefined)
         change(false)
     }
 
@@ -41,7 +52,8 @@ export function NewAgentDialog({ open, onOpenChange, onBrowseTemplates, spaceId 
             onOpenChange={change}
             boxes={boxes}
             boxId={asked}
-            modelSlot={modelPicker && <NewAgentModelPicker value={model} onChange={setModel} />}
+            modelSlot={modelPicker && <NewAgentModelPicker value={model} onChange={pickModel} />}
+            backupSlot={modelPicker && <NewAgentBackupPicker model={model} value={backup} onChange={setBackup} />}
             withLook={withLook}
             address={address}
             addressPending={addressPending}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, endsWell, isQuietCompletion, isSilentRoutineEnd, limitResumesAt, scriptRoutineSlugOf, storedKind, type StoredNotification } from './inbound'
+import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, endsWell, isQuietCompletion, isSilentRoutineEnd, limitResumesAt, scriptRoutineSlugOf, storedKind, taskEndOf, type StoredNotification } from './inbound'
 import type { NotificationPayload } from '@/lib/engine/types'
 
 const BASE = {
@@ -173,5 +173,21 @@ describe('scriptRoutineSlugOf', () => {
         expect(scriptRoutineSlugOf({ scheduleSlug: 'daily-brief' })).toBeNull()
         expect(scriptRoutineSlugOf({ script: true })).toBeNull()
         expect(scriptRoutineSlugOf(null)).toBeNull()
+    })
+})
+
+describe('taskEndOf', () => {
+    const ended = (kind: 'done' | 'error', metadata: Record<string, unknown> = {}) => taskEndOf(stored({ event: 'agent.message.completed', kind, metadata }))
+
+    it('names how a task ended for the audit log', () => {
+        expect(ended('done')).toBe('taskCompleted')
+        expect(ended('error')).toBe('taskFailed')
+        expect(ended('done', { status: 'cancelled' })).toBe('taskStopped')
+        expect(ended('error', { status: 'paused', resumesAt: '2026-08-22T12:00:00.000Z' })).toBe('taskPaused')
+    })
+
+    it('leaves out what is no task that ended', () => {
+        expect(ended('done', { outcome: 'nothing_new' })).toBeNull()
+        expect(taskEndOf(stored({ kind: 'approval' }))).toBeNull()
     })
 })

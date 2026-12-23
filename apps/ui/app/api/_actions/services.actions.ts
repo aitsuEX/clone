@@ -13,7 +13,7 @@ import { paidAppsOffered } from '@/ee/lib/billing/paid-apps-offered'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import type { InstallResult, ResetConnectionResult, ServiceAlternative, ServiceChecklistItem, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
 import { failureOf, refusalOf, type ActionFailure, type SuccessResult } from '@/lib/i18n/action-error'
-import { coworkerLookSchema, pinnedModelSchema, type CoworkerLook, type PinnedModel } from '@rerun/contracts'
+import { approvalChoiceSchema, boxDefaultModelSchema, type ApprovalChoice, type BoxDefaultModel, coworkerLookSchema, pinnedModelSchema, type CoworkerLook, type PinnedModel } from '@rerun/contracts'
 import { emitConnectionEvent } from '@/lib/webhooks/hub-events'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
 
@@ -144,13 +144,15 @@ export async function uninstallServiceAction(agentId: string, key: string): Prom
 
 // Create the agent and install the services the user picked, all at drop. Services that
 // need secrets come back in the checklist for the user to finish configuring.
-export async function createAgentWithSetupAction(params: { name: string; description?: string; look?: CoworkerLook; serviceSlugs?: string[]; workspaceId: number; spaceId: string; col?: number; row?: number; model?: PinnedModel; emailLocalPart?: string }): Promise<{ ok: true; agentId: string; agents: IsoAgent[]; active: boolean; checklist: ServiceChecklistItem[] } | ActionFailure> {
+export async function createAgentWithSetupAction(params: { name: string; description?: string; look?: CoworkerLook; serviceSlugs?: string[]; workspaceId: number; spaceId: string; col?: number; row?: number; model?: PinnedModel; backup?: BoxDefaultModel; approval?: ApprovalChoice; emailLocalPart?: string }): Promise<{ ok: true; agentId: string; agents: IsoAgent[]; active: boolean; checklist: ServiceChecklistItem[] } | ActionFailure> {
     try {
         await requireFeatureContext('createCoworkers')
         const { actor } = await assertPermissionInSpace(params.spaceId, 'coworkers.create')
         const model = params.model ? pinnedModelSchema.parse(params.model) : undefined
+        const backup = params.backup ? boxDefaultModelSchema.parse(params.backup) : undefined
+        const approval = params.approval ? approvalChoiceSchema.parse(params.approval) : undefined
         const look = params.look ? coworkerLookSchema.parse(params.look) : undefined
-        const { agentId, active, checklist } = await createAgentWithSetup({ name: params.name, description: params.description, look, serviceSlugs: params.serviceSlugs, spaceId: params.spaceId, col: params.col, row: params.row, workspaceId: actor.workspaceId, actor, model, emailLocalPart: typeof params.emailLocalPart === 'string' ? params.emailLocalPart : undefined })
+        const { agentId, active, checklist } = await createAgentWithSetup({ name: params.name, description: params.description, look, serviceSlugs: params.serviceSlugs, spaceId: params.spaceId, col: params.col, row: params.row, workspaceId: actor.workspaceId, actor, model, backup, approval, emailLocalPart: typeof params.emailLocalPart === 'string' ? params.emailLocalPart : undefined })
         return { ok: true, agentId, agents: await readBoardAgents([agentId]), active, checklist }
     } catch (err) {
         return failureOf(err, 'createCoworkerFailed')

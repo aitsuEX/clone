@@ -208,7 +208,10 @@
         "remote_screen": "{action, select, look {Đã xem #{computer}} click {Đã bấm trên #{computer}} double_click {Đã bấm trên #{computer}} right_click {Đã bấm trên #{computer}} type {Đã gõ trên #{computer}} key {Đã nhấn phím trên #{computer}} scroll {Đã cuộn trên #{computer}} done {Đã trả lại màn hình của #{computer}} other {Đã dùng màn hình của #{computer}}}",
         "remote_mac_app": "Đã dùng {app, select, reminders {Lời nhắc} notes {Ghi chú} messages {Tin nhắn} mail {Mail} contacts {Danh bạ} calendar {Lịch} other {một ứng dụng}} trên #{computer}",
         "request_feature": "Đã soạn một yêu cầu gửi đội ngũ {brand}",
-        "routine_nothing_new": "Không có gì mới"
+        "routine_nothing_new": "Không có gì mới",
+        "read_member_record": "Đọc nhật ký kiểm tra",
+        "check_similar_posts": "So sánh với bài đã đăng",
+        "save_published_post": "Lưu một bài đã đăng"
     },
     "activities": {
         "shell_exec": "Đang chạy một lệnh",

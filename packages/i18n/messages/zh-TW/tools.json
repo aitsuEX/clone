@@ -208,7 +208,10 @@
         "remote_screen": "{action, select, look {查看了 #{computer}} click {點擊了 #{computer}} double_click {點擊了 #{computer}} right_click {點擊了 #{computer}} type {在 #{computer} 上輸入了} key {在 #{computer} 上按了按鍵} scroll {在 #{computer} 上捲動了} done {交還了 #{computer} 的螢幕} other {使用了 #{computer} 的螢幕}}",
         "remote_mac_app": "在 #{computer} 上使用了{app, select, reminders {提醒事項} notes {備忘錄} messages {訊息} mail {郵件} contacts {聯絡人} calendar {行事曆} other {一個 App}}",
         "request_feature": "為 {brand} 團隊草擬了需求",
-        "routine_nothing_new": "沒有新內容"
+        "routine_nothing_new": "沒有新內容",
+        "read_member_record": "讀取稽核記錄",
+        "check_similar_posts": "與已發布的貼文比較",
+        "save_published_post": "儲存已發布的貼文"
     },
     "activities": {
         "shell_exec": "正在執行指令",

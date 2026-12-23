@@ -16,7 +16,7 @@ import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { offerRoutineAfterRun } from '@/app/api/_services/routine-offer.service'
 import { ALERT_STATE_OF_KIND, awaitedApp, holdsARun, incidentMessage, opensConversation } from '@/lib/notifications/incident-email'
 import { incidentKeyFor, resolvedIncidentKeysFor } from '@/lib/notifications/incidents'
-import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, endsWell, isCancelled, isNothingNew, isQuietCompletion, isRunCompletion, isSilentRoutineEnd, limitResumesAt, storedKind, type StoredNotification } from '@/lib/notifications/inbound'
+import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, endsWell, isCancelled, isNothingNew, isQuietCompletion, isRunCompletion, isSilentRoutineEnd, limitResumesAt, storedKind, taskEndOf, type StoredNotification } from '@/lib/notifications/inbound'
 import { coworkerRuleOf, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
 import { isPresent } from '@/lib/notifications/presence'
 import { emailReasonSentence } from '@/lib/notifications/reason-copy'
@@ -43,6 +43,7 @@ import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { resolveWorkspaceMemberEmail, resolveWorkspaceOwner } from './workspace-owner.service'
 import { emitWebhookEvent, workspaceHasWebhooks } from '@/lib/webhooks/emit'
+import { recordAudit } from '@/app/api/_services/audit.service'
 import { webhookEventsOfNotification } from '@/lib/webhooks/engine-events'
 import { webhookOrigin } from '@/lib/webhooks/payload'
 import { captureServer, deterministicUuid } from '@rerun/analytics/server'
@@ -82,6 +83,8 @@ export async function recordNotification(token: string, payload: NotificationPay
     const kind = storedKind(payload)
     if (!kind) return { ok: true }
     const notification: StoredNotification = { ...payload, kind }
+    const ended = taskEndOf(notification)
+    if (ended && agent) after(() => recordAudit(engine.workspaceId, { kind: 'coworker', agentId: agent.id }, { action: ended, about: { agentId: agent.id } }))
 
     // A stopped run still has to clear the conversation's "working" state, but it is not news: the
     // person who pressed Stop does not need "Run finished" in their inbox and in their mailbox. Nor

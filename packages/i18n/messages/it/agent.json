@@ -495,6 +495,11 @@
             "label": "Approvato da",
             "inChat": "Persona nella chat",
             "owner": "Proprietario"
+        },
+        "approvalTasks": {
+            "label": "Chiedi solo prima di queste attività",
+            "placeholder": "Pubblicare un post, scrivere a un cliente",
+            "hint": "Lascia vuoto per ricevere la richiesta prima di ogni cosa importante."
         }
     },
     "agentPanelTriggers": {

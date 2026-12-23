@@ -10,7 +10,8 @@
             "approve": "核准",
             "approved": "已核准",
             "waitingFor": "等待 {name}",
-            "onlyApprover": "只有 {name} 可以回覆"
+            "onlyApprover": "只有 {name} 可以回覆",
+            "approveRest": "核准，且在此聊天中不再詢問"
         },
         "alert": {
             "title": "通知",

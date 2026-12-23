@@ -301,7 +301,17 @@
         "faceAndSticker": "얼굴과 스티커",
         "create": "만들기",
         "createNamed": "{name} 만들기",
-        "emailLabel": "이메일"
+        "emailLabel": "이메일",
+        "approvalsLabel": "승인 요청",
+        "approvals": {
+            "all": "중요한 일 전에",
+            "some": "일부 작업만",
+            "none": "안 함"
+        },
+        "approvalsPlaceholder": "게시물 게시, 고객에게 이메일",
+        "backupLabel": "예비 모델",
+        "backupWorkspace": "워크스페이스 예비 모델",
+        "backupRemove": "예비 모델 제거"
     },
     "renameAgent": {
         "title": "동료 이름 변경",
@@ -936,7 +946,9 @@
             "approval": "승인",
             "publish": "게시",
             "vault": "Vault",
-            "soul": "소울"
+            "soul": "소울",
+            "task": "작업",
+            "coworker": "동료"
         },
         "table": {
             "title": "이벤트",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "Vault에 {target} 추가",
             "vaultAppRemoved": "Vault에서 {target} 제거",
             "vaultAccessChanged": "사용 권한 변경 (대상: {target})",
-            "soulChanged": "소울 수정 (대상: {target})"
+            "soulChanged": "소울 수정 (대상: {target})",
+            "taskStarted": "작업 맡김 (대상: {target})",
+            "taskCompleted": "작업 완료: {target}",
+            "taskPaused": "AI 한도 초기화까지 작업 일시 중지: {target}",
+            "taskFailed": "작업을 끝내지 못함: {target}",
+            "taskStopped": "작업 중지됨: {target}",
+            "coworkerCreated": "{target} 생성",
+            "coworkerChanged": "설정 변경 (대상: {target})",
+            "coworkerPaused": "{target} 끄기",
+            "coworkerResumed": "{target} 다시 켜기",
+            "coworkerDeleted": "{target} 삭제"
         }
     },
     "phonePrompt": {

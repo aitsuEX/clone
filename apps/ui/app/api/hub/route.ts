@@ -2,7 +2,7 @@ import { memberActor, workspaceActor, type Actor } from '@/app/api/_auth/access'
 import { FOREMAN_AGENT_ID, FOREMAN_HUB_TOKEN_HEADER } from '@rerun/contracts'
 
 import { isAiStatusHubTool, readRerunCredit } from '@/app/api/_services/ai-status-hub.service'
-import { withAuditCall } from '@/app/api/_services/audit.service'
+import { auditByOf, withAuditCall } from '@/app/api/_services/audit.service'
 import { dispatchBoardHubTool, isBoardHubTool } from '@/app/api/_services/board-hub.service'
 import { dispatchCreateAgentHubTool, isCreateAgentHubTool } from '@/app/api/_services/create-agent-hub.service'
 import { dispatchForemanHubTool } from '@/app/api/_services/foreman-hub.service'
@@ -32,7 +32,7 @@ export const dynamic = 'force-dynamic'
 // or a webhook run of the foreman, which carries no brief and so no token, still reach them, as the
 // workspace. A turn whose token names a member still acts with that member's access. Its published
 // files belong to its agent row, as a coworker's to its own, and it writes from its own address.
-const FOREMAN_COWORKER_HUB_TOOLS = new Set(['team_status', 'team_list_schedules', 'team_list_triggers', 'team_list_runs', 'team_get_run', 'rerun_credit', 'service_search', 'service_details', 'service_install', 'service_list_installed', 'service_uninstall', 'trigger_url', 'publish_file', 'unpublish_file', 'list_published', 'show_published', 'email_send'])
+const FOREMAN_COWORKER_HUB_TOOLS = new Set(['team_status', 'team_list_schedules', 'team_list_triggers', 'team_list_runs', 'team_get_run', 'read_member_record', 'rerun_credit', 'service_search', 'service_details', 'service_install', 'service_list_installed', 'service_uninstall', 'trigger_url', 'publish_file', 'unpublish_file', 'list_published', 'show_published', 'email_send'])
 
 // A coworker's run calls a tool every few seconds at most: past these, it is a loop, and it is held
 // back before it loads the hub for everyone. Counted per coworker first, so one that loops does not
@@ -103,8 +103,8 @@ export async function POST(req: Request): Promise<Response> {
     if (readOnly && !FOREMAN_READ_TOOL_NAMES.has(tool)) return new Response('A check-in only reads', { status: 403 })
 
     try {
-        // What the call changes without a member behind it is the calling coworker's doing.
-        const out = await withAuditCall({ by: { kind: 'coworker', engineAgentId } }, async () =>
+        // The member the run speaks for signs what the call changes; without one, the calling coworker does.
+        const out = await withAuditCall({ by: auditByOf(actor, { engineAgentId }) }, async () =>
             isForeman && !asCoworker
                 ? dispatchForemanHubTool(actor, tool, args)
                 : isTeamHubTool(tool)

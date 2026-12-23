@@ -301,7 +301,17 @@
         "faceAndSticker": "Лицо и стикер",
         "create": "Создать",
         "createNamed": "Создать: {name}",
-        "emailLabel": "Эл. почта"
+        "emailLabel": "Эл. почта",
+        "approvalsLabel": "Запрашивать одобрение",
+        "approvals": {
+            "all": "Перед всем важным",
+            "some": "Только некоторые задачи",
+            "none": "Никогда"
+        },
+        "approvalsPlaceholder": "Публикация поста, письмо клиенту",
+        "backupLabel": "Резервная модель",
+        "backupWorkspace": "Резерв пространства",
+        "backupRemove": "Убрать резервную модель"
     },
     "renameAgent": {
         "title": "Переименовать коллегу",
@@ -936,7 +946,9 @@
             "approval": "Одобрения",
             "publish": "Публикации",
             "vault": "Vault",
-            "soul": "Душа"
+            "soul": "Душа",
+            "task": "Задачи",
+            "coworker": "Коллеги"
         },
         "table": {
             "title": "События",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "Добавил(а) в Vault: {target}",
             "vaultAppRemoved": "Убрал(а) из Vault: {target}",
             "vaultAccessChanged": "Изменил(а), кто может использовать {target}",
-            "soulChanged": "Изменил(а) душу: {target}"
+            "soulChanged": "Изменил(а) душу: {target}",
+            "taskStarted": "Поручил(а) задачу: {target}",
+            "taskCompleted": "{target}: задача выполнена",
+            "taskPaused": "{target}: задача на паузе до сброса лимита ИИ",
+            "taskFailed": "{target}: задачу не удалось выполнить",
+            "taskStopped": "{target}: задача остановлена",
+            "coworkerCreated": "Создал(а): {target}",
+            "coworkerChanged": "Изменил(а) настройки: {target}",
+            "coworkerPaused": "Выключил(а): {target}",
+            "coworkerResumed": "Снова включил(а): {target}",
+            "coworkerDeleted": "Удалил(а): {target}"
         }
     },
     "phonePrompt": {

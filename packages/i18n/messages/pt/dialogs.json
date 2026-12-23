@@ -301,7 +301,17 @@
         "faceAndSticker": "Rosto e adesivo",
         "create": "Criar",
         "createNamed": "Criar {name}",
-        "emailLabel": "E-mail"
+        "emailLabel": "E-mail",
+        "approvalsLabel": "Pedir aprovação",
+        "approvals": {
+            "all": "Antes de qualquer coisa importante",
+            "some": "Só algumas tarefas",
+            "none": "Nunca"
+        },
+        "approvalsPlaceholder": "Publicar um post, escrever a um cliente",
+        "backupLabel": "Modelo reserva",
+        "backupWorkspace": "Reservas do workspace",
+        "backupRemove": "Remover o modelo reserva"
     },
     "renameAgent": {
         "title": "Renomear coworker",
@@ -936,7 +946,9 @@
             "approval": "Aprovações",
             "publish": "Publicação",
             "vault": "Vault",
-            "soul": "Soul"
+            "soul": "Soul",
+            "task": "Tarefas",
+            "coworker": "Coworkers"
         },
         "table": {
             "title": "Eventos",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "Adicionou {target} ao Vault",
             "vaultAppRemoved": "Removeu {target} do Vault",
             "vaultAccessChanged": "Mudou quem pode usar {target}",
-            "soulChanged": "Editou o soul de {target}"
+            "soulChanged": "Editou o soul de {target}",
+            "taskStarted": "Deu uma tarefa a {target}",
+            "taskCompleted": "{target} concluiu uma tarefa",
+            "taskPaused": "{target} pausou uma tarefa até o limite de IA ser renovado",
+            "taskFailed": "{target} não conseguiu concluir uma tarefa",
+            "taskStopped": "Uma tarefa de {target} foi interrompida",
+            "coworkerCreated": "Criou {target}",
+            "coworkerChanged": "Alterou as configurações de {target}",
+            "coworkerPaused": "Desativou {target}",
+            "coworkerResumed": "Reativou {target}",
+            "coworkerDeleted": "Excluiu {target}"
         }
     },
     "phonePrompt": {

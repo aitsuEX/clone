@@ -10,7 +10,8 @@
             "approve": "승인",
             "approved": "승인됨",
             "waitingFor": "{name}님을 기다리는 중",
-            "onlyApprover": "{name}님만 답할 수 있어요"
+            "onlyApprover": "{name}님만 답할 수 있어요",
+            "approveRest": "승인하고 이 채팅에서 더 묻지 않기"
         },
         "alert": {
             "title": "알림",

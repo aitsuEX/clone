@@ -208,7 +208,10 @@
         "remote_screen": "{action, select, look {Посмотрел на #{computer}} click {Нажал на #{computer}} double_click {Нажал на #{computer}} right_click {Нажал на #{computer}} type {Ввёл текст на #{computer}} key {Нажал клавиши на #{computer}} scroll {Прокрутил на #{computer}} done {Вернул экран #{computer}} other {Работал с экраном #{computer}}}",
         "remote_mac_app": "Использовал {app, select, reminders {Напоминания} notes {Заметки} messages {Сообщения} mail {Почта} contacts {Контакты} calendar {Календарь} other {приложение}} на #{computer}",
         "request_feature": "Подготовил запрос для команды {brand}",
-        "routine_nothing_new": "Ничего нового"
+        "routine_nothing_new": "Ничего нового",
+        "read_member_record": "Чтение журнала аудита",
+        "check_similar_posts": "Сравнение с опубликованными постами",
+        "save_published_post": "Сохранение опубликованного поста"
     },
     "activities": {
         "shell_exec": "Выполняет команду",

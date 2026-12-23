@@ -27,7 +27,9 @@ Click **New coworker**, in the board's toolbar or the sidebar, or right-click a 
 - **Its look**: the character stands at the top. The die beside it draws another look at random and keeps the sticker; seven colors and the rainbow swatch (any other color) sit under it, then the nine materials, and **Face and sticker** opens its eyes, mouth and sticker. See [Appearance](#appearance).
 - **Name**: up to 60 characters. Enter creates the coworker once it has a name.
 - **Box**: one pill per Box you manage. Opened from a Box, that Box is already picked, and so is the only one you manage; with one Box, the pills do not show.
+- **Ask for approval**: before anything important, only before the tasks you name, or never. See [When it asks for an approval](/agents/human-in-the-loop#when-it-asks-for-an-approval).
 - **Model**: the model it runs, see [Model and provider](#model-and-provider).
+- **Backup model**: where it carries on when that model runs out. Left on **Workspace backups**, it follows the workspace's. Add more in its settings, see [Its own backups](#its-own-backups).
 
 **Create** and its name creates the coworker on a free cell of that Box and opens its chat. Nothing is created before that. The coworker speaks first: it says hello, says it has no job yet and asks what you want it to take care of, in the language you read the app in, with three jobs you can give it in one tap under its message. Your answer becomes its job. **Browse templates**, under the page, opens the template library.
 
@@ -277,6 +279,7 @@ An account its provider signs out (a subscription signed out, a token revoked, a
 A coworker can have backups of its own instead of the workspace's: your developer can move from Claude Opus to GPT, then to Grok, while simpler coworkers fall back on cheaper models. Open the coworker, then **Settings** > **General**: the section titled after its model, for example **When Opus 5.5 runs out**, shows the whole path its runs take, with a **Workspace chain** or **Own chain** badge.
 
 - **Customize** starts its own chain from the workspace's, without its own model. Move a backup up or down, remove it, or add one with **Add backup**, up to 5. Each change is saved at once.
+- The arrows reach the top of the list: move the first backup up and it becomes the coworker's own model, the old one the first backup. That is how one coworker runs on Claude then ChatGPT, and another on Gemini then Claude.
 - **Use the workspace chain** drops its own chain and follows the workspace's again. An own chain left empty means no backup: the run waits for its plan to reset, or moves to the Rerun credit if the workspace switched it on.
 - A backup that is not connected shows **not ready, skipped** and is passed over.
 - **Edit the workspace chain** opens the AI providers dialog, for an admin.
@@ -318,7 +321,7 @@ On a ChatGPT plan, a coworker also generates and edits images with the image too
 | **Show cards in chat** | `cards` | Drop a preview of one of its tables or files in the conversation |
 | **Suggest replies** | `quickReplies` | End a message with up to three short replies you send in one click |
 | **Ask you questions** | `askUser` | Ask you a question and pause until you answer |
-| **Request approval** | `requestApproval` | Ask for your approval before a consequential action |
+| **Request approval** | `requestApproval` | Ask for your approval before a consequential action, or only before the tasks you name in **Only ask before these tasks** |
 | **SuggestService** | `suggestService` | Ask you to set up an app it needs |
 | **Ask for a credential** | `requestSecret` | Ask you for an API key through a masked form |
 | **Improve itself** | `self` | See [Self-improvement](#self-improvement) |

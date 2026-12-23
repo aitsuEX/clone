@@ -38,6 +38,7 @@ export async function dispatchCreateAgentHubTool(callerAgentId: string, workspac
         spaceId,
         tools: { ...config.tools, createAgent: false },
         selfImprovement: config.selfImprovement,
+        approvalTasks: config.approvalTasks,
     })
 }
 

@@ -6,6 +6,7 @@ import { shellTools } from './builtin/shell.js'
 import { webTools } from './builtin/web.js'
 import { memoryTools } from './builtin/memory.js'
 import { dbTools } from './builtin/db.js'
+import { postTools } from './builtin/posts.js'
 import { sharedDbTools } from './builtin/shared-db.js'
 import { brainTools, foremanBrainTools } from './builtin/brain.js'
 import { skillTools } from './builtin/skills.js'
@@ -16,7 +17,7 @@ import { triggerTools } from './builtin/trigger.js'
 import { delegateTools } from './builtin/delegate.js'
 import { delegationRoutes } from '../agents/routing.js'
 import { callAgentTools } from './builtin/call-agent.js'
-import { teamTools } from './builtin/team.js'
+import { recordTools, teamTools } from './builtin/team.js'
 import { createAgentTools } from './builtin/create-agent.js'
 import { aiStatusTools } from './builtin/ai-status.js'
 import { browserTools } from './builtin/browser.js'
@@ -182,7 +183,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (providerRuntime(ctx.provider).ownWebSearch) delete tools.web_search
     if (cfg.memory) add('memory', memoryTools(ctx))
     if (cfg.db) add('db', dbTools(ctx))
-    if (cfg.sharedDb) add('sharedDb', sharedDbTools(ctx))
+    if (cfg.sharedDb) add('sharedDb', { ...sharedDbTools(ctx), ...postTools(ctx) })
     // Called by a coworker, nobody of the workspace is behind the Chief of Staff: it proposes to the
     // brain as a coworker does, rather than writing it.
     if (cfg.brain) add('brain', ctx.agent.config.kind === 'foreman' && !ctx.called ? foremanBrainTools() : brainTools(ctx))
@@ -201,6 +202,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     // get_run, list_schedules, list_triggers): the team_ twins only stay for its runs without a brief (a
     // routine, a webhook, a coworker's call), which hold no account tool.
     if (cfg.team && !Object.hasOwn(accountTools, 'get_team_status')) add('team', teamTools(ctx))
+    if (cfg.team) add('team', recordTools(ctx))
     // The Chief of Staff creates coworkers with its own account tools, which these would replace.
     if (cfg.createAgent && ctx.agent.config.kind !== 'foreman') add('createAgent', createAgentTools(ctx))
     if (cfg.aiProviders) add('aiProviders', aiStatusTools(ctx))

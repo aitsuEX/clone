@@ -10,7 +10,8 @@
             "approve": "Approuver",
             "approved": "Approuvé",
             "waitingFor": "En attente de {name}",
-            "onlyApprover": "Réservé à {name}"
+            "onlyApprover": "Réservé à {name}",
+            "approveRest": "Approuver et ne plus demander dans ce chat"
         },
         "alert": {
             "title": "Notification",

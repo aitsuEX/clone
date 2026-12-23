@@ -301,7 +301,17 @@
         "faceAndSticker": "Gezicht en sticker",
         "create": "Maken",
         "createNamed": "{name} maken",
-        "emailLabel": "E-mail"
+        "emailLabel": "E-mail",
+        "approvalsLabel": "Om goedkeuring vragen",
+        "approvals": {
+            "all": "Voor alles wat belangrijk is",
+            "some": "Alleen bij sommige taken",
+            "none": "Nooit"
+        },
+        "approvalsPlaceholder": "Een post publiceren, een klant mailen",
+        "backupLabel": "Reservemodel",
+        "backupWorkspace": "Reserve van de workspace",
+        "backupRemove": "Reservemodel verwijderen"
     },
     "renameAgent": {
         "title": "Naam van coworker wijzigen",
@@ -936,7 +946,9 @@
             "approval": "Goedkeuringen",
             "publish": "Publicatie",
             "vault": "Vault",
-            "soul": "Soul"
+            "soul": "Soul",
+            "task": "Taken",
+            "coworker": "Coworkers"
         },
         "table": {
             "title": "Gebeurtenissen",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "Heeft {target} aan de Vault toegevoegd",
             "vaultAppRemoved": "Heeft {target} uit de Vault verwijderd",
             "vaultAccessChanged": "Heeft gewijzigd wie {target} kan gebruiken",
-            "soulChanged": "Heeft de soul van {target} bewerkt"
+            "soulChanged": "Heeft de soul van {target} bewerkt",
+            "taskStarted": "Heeft {target} een taak gegeven",
+            "taskCompleted": "{target} heeft een taak afgerond",
+            "taskPaused": "{target} heeft een taak gepauzeerd tot de AI-limiet weer vrijkomt",
+            "taskFailed": "{target} kon een taak niet afronden",
+            "taskStopped": "Een taak van {target} is gestopt",
+            "coworkerCreated": "Heeft {target} aangemaakt",
+            "coworkerChanged": "Heeft de instellingen van {target} gewijzigd",
+            "coworkerPaused": "Heeft {target} uitgezet",
+            "coworkerResumed": "Heeft {target} weer aangezet",
+            "coworkerDeleted": "Heeft {target} verwijderd"
         }
     },
     "phonePrompt": {

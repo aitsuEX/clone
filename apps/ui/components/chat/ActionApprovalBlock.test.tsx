@@ -61,6 +61,15 @@ describe('ActionApprovalBlock', () => {
         ])
     })
 
+    it('stops the questions of this chat only once every other action is decided', () => {
+        const onSubmit = vi.fn()
+        render(onSubmit)
+        expect(container.querySelector('[data-hitl="approve-rest"]')).toBeNull()
+        click('decline')
+        click('approve-rest')
+        expect(onSubmit).toHaveBeenCalledWith([expect.objectContaining({ decision: 'declined' }), expect.objectContaining({ decision: 'approved' })], { restOfChat: true })
+    })
+
     it('sends the reason given through "Explain"', () => {
         const onSubmit = vi.fn()
         render(onSubmit, [{ action: 'Delete old drafts' }])

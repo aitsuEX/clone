@@ -10,7 +10,8 @@
             "approve": "موافقة",
             "approved": "تمت الموافقة",
             "waitingFor": "في انتظار {name}",
-            "onlyApprover": "{name} فقط يمكنه الرد"
+            "onlyApprover": "{name} فقط يمكنه الرد",
+            "approveRest": "الموافقة وعدم السؤال مجددًا في هذه المحادثة"
         },
         "alert": {
             "title": "إشعار",

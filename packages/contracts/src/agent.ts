@@ -195,6 +195,13 @@ export const boxDefaultModelSchema = z.object({ connectionId: z.string(), model:
 
 export const approverSchema = z.object({ id: z.string().min(1).max(64), name: z.string().min(1).max(80) })
 export type Approver = z.infer<typeof approverSchema>
+
+// When a coworker asks before it acts, as chosen while it is created: `ask` is its Request approval
+// switch, `tasks` the only work it asks about, in the person's words. Empty, it asks before anything important.
+export const APPROVAL_TASKS_MAX = 500
+export const approvalChoiceSchema = z.object({ ask: z.boolean(), tasks: z.string().trim().max(APPROVAL_TASKS_MAX).default('') })
+export type ApprovalChoice = z.infer<typeof approvalChoiceSchema>
+export const approvalConfig = ({ ask, tasks }: ApprovalChoice): { tools: { requestApproval: boolean }; approvalTasks: string } => ({ tools: { requestApproval: ask }, approvalTasks: ask ? tasks : '' })
 export type BoxDefaultModel = z.infer<typeof boxDefaultModelSchema>
 
 export const MAX_BOX_BACKUPS = 5
@@ -245,6 +252,9 @@ export const agentConfigSchema = z.object({
     // The one member who answers its approval cards, by hub user id. The hub writes the name for the
     // prompt and shows the card to that member only; null leaves them to whoever is in the chat.
     approver: approverSchema.nullable().default(null),
+    // The only tasks it asks approval for, while its requestApproval is on; empty asks before every
+    // consequential action.
+    approvalTasks: z.string().trim().max(APPROVAL_TASKS_MAX).default(''),
     // The sites its browser may open, each with its subdomains (`siteAllows`); empty opens every site.
     // Only the browser: web_fetch, download and the shell are not held to it.
     browserAllowedSites: z.array(z.string().refine(site => siteOfInput(site) === site, 'must be a site like yorby.ai')).default([]),

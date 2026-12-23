@@ -301,7 +301,17 @@
         "faceAndSticker": "الوجه والملصق",
         "create": "إنشاء",
         "createNamed": "إنشاء {name}",
-        "emailLabel": "البريد الإلكتروني"
+        "emailLabel": "البريد الإلكتروني",
+        "approvalsLabel": "طلب الموافقة",
+        "approvals": {
+            "all": "قبل أي أمر مهم",
+            "some": "لبعض المهام فقط",
+            "none": "أبدًا"
+        },
+        "approvalsPlaceholder": "نشر منشور، مراسلة عميل",
+        "backupLabel": "النموذج الاحتياطي",
+        "backupWorkspace": "احتياطي مساحة العمل",
+        "backupRemove": "إزالة النموذج الاحتياطي"
     },
     "renameAgent": {
         "title": "إعادة تسمية الزميل",
@@ -936,7 +946,9 @@
             "approval": "الموافقات",
             "publish": "النشر",
             "vault": "Vault",
-            "soul": "الروح"
+            "soul": "الروح",
+            "task": "المهام",
+            "coworker": "الزملاء"
         },
         "table": {
             "title": "الأحداث",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "أضاف {target} إلى Vault",
             "vaultAppRemoved": "أزال {target} من Vault",
             "vaultAccessChanged": "غيّر مَن يمكنه استخدام {target}",
-            "soulChanged": "عدّل روح {target}"
+            "soulChanged": "عدّل روح {target}",
+            "taskStarted": "أسند مهمة إلى {target}",
+            "taskCompleted": "أنهى {target} مهمة",
+            "taskPaused": "أوقف {target} مهمة مؤقتًا حتى إعادة تعيين حد الذكاء الاصطناعي",
+            "taskFailed": "لم يتمكن {target} من إنهاء مهمة",
+            "taskStopped": "تم إيقاف مهمة لـ {target}",
+            "coworkerCreated": "أنشأ {target}",
+            "coworkerChanged": "غيّر إعدادات {target}",
+            "coworkerPaused": "أوقف تشغيل {target}",
+            "coworkerResumed": "أعاد تشغيل {target}",
+            "coworkerDeleted": "حذف {target}"
         }
     },
     "phonePrompt": {

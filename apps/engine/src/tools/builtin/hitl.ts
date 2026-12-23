@@ -215,7 +215,7 @@ export function askUserTool(ctx: RunContext): ToolSet {
     }
 }
 
-const APPROVAL_DESCRIPTION = 'Ask for explicit approval before one or more consequential or irreversible actions, then END YOUR TURN until the user decides each one. Every approval needed now goes in one call, without filler. Perform only the approved actions, and never work around a declined one. A standing go-ahead the user gave for this kind of action is that approval: no card for what it covers.'
+const APPROVAL_DESCRIPTION = 'Ask for explicit approval before one or more consequential or irreversible actions, then END YOUR TURN until the user decides each one. Every approval needed now goes in one call, without filler. Perform only the approved actions, and never work around a declined one. A standing go-ahead the user gave for this kind of action is that approval: no card for what it covers. Told not to ask for approval in this chat, by whoever answers your approvals, do not call this again in it until they say otherwise.'
 
 const approvalItems = jsonTolerantArray(
     z
@@ -233,11 +233,13 @@ const approvalItems = jsonTolerantArray(
 // them alone and refuses anyone else's answer. The card names them through `approverId`.
 export function requestApprovalTool(ctx: Pick<RunContext, 'turnOrder'> & { agent?: Pick<RunContext['agent'], 'config'> }): ToolSet {
     const approver = ctx.agent?.config.approver ?? null
-    if (!approver) return { request_approval: hitlTool(ctx.turnOrder, APPROVAL_DESCRIPTION, z.object({ approvals: approvalItems })) }
+    // The tasks themselves are in the prompt: a provider caps the length of a description.
+    const description = ctx.agent?.config.approvalTasks ? `${APPROVAL_DESCRIPTION} Here, only the tasks asking_the_user lists need one.` : APPROVAL_DESCRIPTION
+    if (!approver) return { request_approval: hitlTool(ctx.turnOrder, description, z.object({ approvals: approvalItems })) }
     return {
         request_approval: hitlTool(
             ctx.turnOrder,
-            `${APPROVAL_DESCRIPTION} Only ${approver.name} answers your approvals, whoever you are talking with: set approverId to "${approver.id}", and say in your message that ${approver.name} has to approve. An approval from anyone else in the chat is not one.`,
+            `${description} Only ${approver.name} answers your approvals, whoever you are talking with: set approverId to "${approver.id}", and say in your message that ${approver.name} has to approve. An approval from anyone else in the chat is not one.`,
             z.object({
                 approvals: approvalItems,
                 approverId: nullTolerantOptional(z.string()).describe(`Always "${approver.id}" (${approver.name}).`),

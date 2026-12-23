@@ -177,6 +177,14 @@ Creates a coworker and places it on the board. It is visible in the app immediat
   Capability families, all on by default except `createAgent`. Leave it out unless the user explicitly asks to switch a family off, even when the coworker seems not to need one: they said "no browser", pass `{"browser": false}`. Each key is a key of the [capabilities](/agents/configure#capabilities) table except `self`, which is `selfImprovement.enabled`, and each value is `true` or `false`. An empty object, a value that is not a boolean or an unknown key is refused, and the error for an unknown key lists the keys.
 </ParamField>
 
+<ParamField body="approvals" type="object">
+  When it asks a person before it acts: `{ "ask": true, "tasks": "publishing a post" }`. `ask: false` lets it work without asking. `tasks` (up to 500 characters) names the only tasks it asks about; leave it out to be asked before anything important. That is also how a coworker created without `approvals` works.
+</ParamField>
+
+<ParamField body="backups" type="array | null">
+  Its own backup models, in order, up to 5: `[{ "connectionId", "model" }]`. Leave it out and it follows the workspace's.
+</ParamField>
+
 <ParamField body="selfImprovement" type="object">
   All on by default: the coworker improves its own prompt and installs the tools its work needs. Leave it out unless the user explicitly asks to switch `allowSoulEdit` or `allowToolInstall` off. See [Self-improvement](/agents/configure#self-improvement).
 </ParamField>
@@ -268,6 +276,10 @@ Updates a coworker. Every field is optional and only what you pass changes.
 <ParamField body="tools" type="object">
   Capability families to switch, only when the user explicitly asks: they said "take its shell away", pass `{"shell": false}`. Each key is a key of the [capabilities](/agents/configure#capabilities) table except `self`, which is `selfImprovement.enabled`, and each value is `true` or `false`. An empty object, a value that is not a boolean or an unknown key is refused rather than changing nothing, and the error for an unknown key lists the keys.
 </ParamField>
+<ParamField body="approvals" type="object">
+  When it asks a person before it acts: `{ "ask": true, "tasks": "publishing a post" }`. `ask: false` lets it work without asking. `tasks` (up to 500 characters) names the only tasks it asks about; leave it out to be asked before anything important.
+</ParamField>
+
 <ParamField body="selfImprovement" type="object">
   Only when the user explicitly asks to switch `allowSoulEdit` or `allowToolInstall`. The keys are `enabled`, `allowToolInstall`, `allowSoulEdit` and `autoMemory`, refused the same way as in `tools`.
 </ParamField>

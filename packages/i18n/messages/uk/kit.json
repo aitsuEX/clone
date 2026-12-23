@@ -10,7 +10,8 @@
             "approve": "Схвалити",
             "approved": "Схвалено",
             "waitingFor": "Очікуємо на {name}",
-            "onlyApprover": "Відповісти може лише {name}"
+            "onlyApprover": "Відповісти може лише {name}",
+            "approveRest": "Схвалити й більше не запитувати в цьому чаті"
         },
         "alert": {
             "title": "Сповіщення",

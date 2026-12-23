@@ -9,11 +9,13 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Icon } from '@/components/ui/icon'
 import { csvCell } from '@/lib/csv'
 import { downloadBlob } from '@/lib/files/download-blob'
-import { GlobeIcon, HeartIcon, KeyIcon, LockKeyholeIcon, ShieldCheckIcon, UserCogIcon } from '@/lib/icons'
+import { ActivityIcon, GlobeIcon, HeartIcon, KeyIcon, LockKeyholeIcon, SettingsIcon, ShieldCheckIcon, UserCogIcon } from '@/lib/icons'
 
 export const CATEGORY_ICONS: Record<AuditCategory, React.ComponentType<{ className?: string }>> = {
     access: UserCogIcon,
     approval: ShieldCheckIcon,
+    task: ActivityIcon,
+    coworker: SettingsIcon,
     publish: GlobeIcon,
     vault: LockKeyholeIcon,
     soul: HeartIcon,

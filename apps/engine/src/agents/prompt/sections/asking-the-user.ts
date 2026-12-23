@@ -20,10 +20,16 @@ const coworkerAskingNote = (cards: string) => `When you need the user's input or
 const foremanAskingNote = (cards: string, files: boolean) =>
     `When you need the user's input or go-ahead, a card asks for it: ${cards}. A question to the user is always such a card, never a sentence of your message ending in a question mark. ${CARD_RULES} What a card asks the user to review, approve or choose (a text, a plan, what a sub-coworker or a coworker produced) goes in full in the message the card goes out with${files ? ', its files in a card_file call of the same turn' : ''}, and again each time you send that card again. Having shown it a few messages earlier does not count.`
 
-export const askingTheUserSection: PromptSection = ({ kind, tools }) => {
+const APPROVAL_FOR_TASKS = 'request_approval before the tasks listed at the end'
+
+const approvalTasksNote = (tasks: string) => ` The user wants approvals for these tasks only: ${JSON.stringify(tasks)}. Always ask before one of them, and do everything else without asking, unless a tool answers that it needs an approval.`
+
+export const askingTheUserSection: PromptSection = ({ agent, kind, tools }) => {
+    const approvalTasks = tools.requestApproval ? agent.config.approvalTasks : ''
     const cards = CARDS.filter(([tool]) => tools[tool])
-        .map(([, card]) => card)
+        .map(([tool, card]) => (tool === 'requestApproval' && approvalTasks ? APPROVAL_FOR_TASKS : card))
         .join(', ')
     if (!cards) return ''
-    return section('asking_the_user', kind === 'coworker' ? coworkerAskingNote(cards) : foremanAskingNote(cards, tools.cards))
+    const note = kind === 'coworker' ? coworkerAskingNote(cards) : foremanAskingNote(cards, tools.cards)
+    return section('asking_the_user', approvalTasks ? note + approvalTasksNote(approvalTasks) : note)
 }

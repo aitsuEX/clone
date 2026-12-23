@@ -87,6 +87,6 @@ export function EngineRequestBlock({ request, answerAttachments, onAnswer, onDis
         case 'request_takeover':
             return null
         default:
-            return <ActionApprovalBlock inline approvals={pendingApprovals(input)} onSubmit={decisions => onAnswer(serializeApprovalDecisions(decisions))} />
+            return <ActionApprovalBlock inline approvals={pendingApprovals(input)} onSubmit={(decisions, options) => onAnswer(serializeApprovalDecisions(decisions, options))} />
     }
 }

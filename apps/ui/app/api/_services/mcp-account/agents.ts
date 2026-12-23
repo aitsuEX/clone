@@ -1,3 +1,6 @@
+import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
+import { auditByOf, recordAudit } from '@/app/api/_services/audit.service'
+import { emitCoworkerChange } from '@/lib/webhooks/hub-events'
 import { agentKindPolicy, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, coworkerLookSchema, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, isRecord, isSetupAnswered, type CoworkerImageRef, type CoworkerLook } from '@rerun/contracts'
 import { z } from 'zod'
 
@@ -176,6 +179,7 @@ export const agentTools: Record<string, AccountToolHandler> = {
             verbosity: detail.config.verbosity,
             tools: detail.config.tools,
             selfImprovement: detail.config.selfImprovement,
+            approvals: { ask: detail.config.tools.requestApproval, tasks: detail.config.approvalTasks },
             // `required: null` is an unanswered agent, which is what a template submission
             // blocks on, and is not the same statement as "this one needs nothing".
             setup: { required: detail.config.setup.required, completedAt: detail.config.setup.completedAt, prompt: detail.install },
@@ -198,6 +202,7 @@ export const agentTools: Record<string, AccountToolHandler> = {
         const named = await newAgentModelPin(workspaceId, args, listConnections)
         const effort = newAgentEffort(args, named)
         const image = imageId ? await libraryImageOf(workspaceId, imageId) : null
+        const backups = 'backups' in args ? await readCoworkerBackups(await getWorkspaceConnection(workspaceId), args, listConnections) : undefined
         const agent = await createAgent({
             name,
             description,
@@ -206,7 +211,7 @@ export const agentTools: Record<string, AccountToolHandler> = {
             workspaceId,
             spaceId,
             actor,
-            config: { ...readConfigPatch(args, named?.pin), ...(effort !== undefined ? { effort } : {}), ...(setup ? { setup: setup.setup } : {}) },
+            config: { ...readConfigPatch(args, named?.pin), ...(effort !== undefined ? { effort } : {}), ...(backups !== undefined ? { backups } : {}), ...(setup ? { setup: setup.setup } : {}) },
         })
 
         if (image) await setAgentPicture(agent.id, { image })
@@ -275,6 +280,8 @@ export const agentTools: Record<string, AccountToolHandler> = {
         let patched: EngineAgentDetail | null = null
         if (Object.keys(patch).length > 0) {
             patched = await enginePatchAgent(conn, engineAgentId, patch)
+            void emitCoworkerChange(agentId, 'coworker.updated', { fields: Object.keys(patch) })
+            if (soul !== undefined) void recordAudit(actor.workspaceId, auditByOf(actor), { action: 'soulChanged', about: { agentId } })
             if (description !== undefined) {
                 const supabase = createServiceRoleClient()
                 await supabase.from('agents').update<Database['public']['Tables']['agents']['Update']>({ description }).eq('id', agentId)

@@ -106,7 +106,8 @@
             "approve": "Approve",
             "approved": "Approved",
             "waitingFor": "Waiting for {name}",
-            "onlyApprover": "Only {name} can answer"
+            "onlyApprover": "Only {name} can answer",
+            "approveRest": "Approve and stop asking in this chat"
         },
         "alert": {
             "title": "Notification",

@@ -89,7 +89,7 @@ describe('createAgentWithSetup', () => {
     it('leaves a coworker created without a pick on the workspace default', async () => {
         await createAgentWithSetup(params)
         expect(modelPinOnMachine).not.toHaveBeenCalled()
-        expect(createAgent).toHaveBeenCalledWith(expect.objectContaining({ config: undefined }))
+        expect(createAgent).toHaveBeenCalledWith(expect.objectContaining({ config: {} }))
     })
 
     it('asks nothing of the apps when none is picked', async () => {

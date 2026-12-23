@@ -117,7 +117,7 @@ describe('dispatchAccountTool, what a coworker runs on', () => {
 
     it('reports the provider default for a coworker whose saved effort belongs to another model', async () => {
         const pinned = detail('claude-rerun', 'claude-opus-5-5', 'high')
-        vi.mocked(getAgent).mockResolvedValue({ ...pinned, config: { ...pinned.config, setup: { required: null, completedAt: null, sessionId: null }, mcpServers: [] }, resolvedModel: 'claude-sonnet-5-5', soul: '', install: '' } as EngineAgentDetail)
+        vi.mocked(getAgent).mockResolvedValue({ ...pinned, config: { ...pinned.config, setup: { required: null, completedAt: null, sessionId: null }, mcpServers: [], tools: {} }, resolvedModel: 'claude-sonnet-5-5', soul: '', install: '' } as unknown as EngineAgentDetail)
         for (const list of [listSkills, listSchedules, listTriggers]) vi.mocked(list).mockResolvedValue([] as never)
         vi.mocked(listInstalledServices).mockResolvedValue({ services: [] } as never)
 

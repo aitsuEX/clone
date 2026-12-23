@@ -10,7 +10,8 @@
             "approve": "Одобряване",
             "approved": "Одобрено",
             "waitingFor": "Чака се {name}",
-            "onlyApprover": "Само {name} може да отговори"
+            "onlyApprover": "Само {name} може да отговори",
+            "approveRest": "Одобряване без повече въпроси в този чат"
         },
         "alert": {
             "title": "Известие",

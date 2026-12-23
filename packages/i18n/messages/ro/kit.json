@@ -10,7 +10,8 @@
             "approve": "Aprobați",
             "approved": "Aprobat",
             "waitingFor": "Se așteaptă {name}",
-            "onlyApprover": "Doar {name} poate răspunde"
+            "onlyApprover": "Doar {name} poate răspunde",
+            "approveRest": "Aprobați și nu mai întreba în acest chat"
         },
         "alert": {
             "title": "Notificare",

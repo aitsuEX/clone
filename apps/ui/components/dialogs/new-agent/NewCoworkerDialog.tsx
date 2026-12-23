@@ -1,6 +1,6 @@
 'use client'
 
-import { localPartFromName, rolledCoworkerLook, settledLocalPart, type CheckCoworkerAddress, type CoworkerLook } from '@rerun/contracts'
+import { APPROVAL_TASKS_MAX, localPartFromName, rolledCoworkerLook, settledLocalPart, type ApprovalChoice, type CheckCoworkerAddress, type CoworkerLook } from '@rerun/contracts'
 import { AgentBuddy, hashedBuddyLook } from '@rerun/ui/iso-grid'
 import { MOTION } from '@rerun/ui/motion'
 import { AGENT_NAME_MAX, BrowseTemplates } from '@rerun/ui/new-agent'
@@ -21,13 +21,17 @@ import { cn } from '@/lib/utils'
 export type NewCoworkerBox = { id: string; name: string | null }
 // The coworker opens its chat by introducing itself and asking what it should do. `spaceId` is null
 // when there was no Box to offer: the board then makes the first one.
-export type NewCoworker = { name: string; look: CoworkerLook; spaceId: string | null; emailLocalPart?: string }
+export type NewCoworker = { name: string; look: CoworkerLook; spaceId: string | null; approval: ApprovalChoice; emailLocalPart?: string }
 
 // Its address, asked when the install sends mail: the domain it is on, and who says whether a name is
 // free (the Box picked names one of the other addresses offered).
 export type NewCoworkerAddress = { domain: string; check: (localPart: string, boxName: string | null) => ReturnType<CheckCoworkerAddress> }
 
 const BUDDY_SIZE = 96
+
+// When it asks before it acts: before anything important, before some tasks only, or never.
+const APPROVAL_MODES = ['all', 'some', 'none'] as const
+type ApprovalMode = (typeof APPROVAL_MODES)[number]
 
 type NewCoworkerDialogProps = {
     open: boolean
@@ -37,6 +41,8 @@ type NewCoworkerDialogProps = {
     boxId?: string | null
     // The model the coworker runs on, on its own row under the Boxes.
     modelSlot?: ReactNode
+    // Where it goes once that model runs out, on the row under it.
+    backupSlot?: ReactNode
     // A white label coworker wears a picture, picked once it exists: its look is not asked.
     withLook?: boolean
     address?: NewCoworkerAddress
@@ -57,8 +63,9 @@ export function NewCoworkerDialog({ open, onOpenChange, ...content }: NewCoworke
     )
 }
 
-function NewCoworkerContent({ boxes, boxId = null, modelSlot, withLook = true, address, addressPending = false, onCreate, onBrowseTemplates }: Omit<NewCoworkerDialogProps, 'open' | 'onOpenChange'>) {
+function NewCoworkerContent({ boxes, boxId = null, modelSlot, backupSlot, withLook = true, address, addressPending = false, onCreate, onBrowseTemplates }: Omit<NewCoworkerDialogProps, 'open' | 'onOpenChange'>) {
     const t = useTranslations('dialogs.newCoworker')
+    const tAgent = useTranslations('agent')
     // The coworker does not exist yet: its look is read from an id drawn when the dialog opens, and
     // sent as it is shown, so the board shows the face that was picked.
     const [previewId] = useState(() => randomUuid())
@@ -66,6 +73,8 @@ function NewCoworkerContent({ boxes, boxId = null, modelSlot, withLook = true, a
     const [chosenLook, setLook] = useState<CoworkerLook | null>(null)
     const [rolls, setRolls] = useState(0)
     const [spaceId, setSpaceId] = useState<string | null>(boxId ?? (boxes.length === 1 ? boxes[0].id : null))
+    const [approvals, setApprovals] = useState<ApprovalMode>('all')
+    const [approvalTasks, setApprovalTasks] = useState('')
     // The address follows the name until it is typed in.
     const [typedLocalPart, setTypedLocalPart] = useState<string | null>(null)
     const look = chosenLook ?? hashedBuddyLook(previewId)
@@ -75,14 +84,14 @@ function NewCoworkerContent({ boxes, boxId = null, modelSlot, withLook = true, a
     const check = useCallback<CheckCoworkerAddress>(asked => (address ? address.check(asked, boxName) : noCheck(asked)), [address, boxName])
     const availability = useAddressAvailability(address ? localPart : '', check)
     const addressReady = address ? localPart.length > 0 && availability.status === 'available' : !addressPending
-    const ready = trimmed.length > 0 && (spaceId !== null || boxes.length === 0) && addressReady
+    const ready = trimmed.length > 0 && (spaceId !== null || boxes.length === 0) && addressReady && (approvals !== 'some' || approvalTasks.trim().length > 0)
 
     const roll = () => {
         setRolls(count => count + 1)
         setLook(rolledCoworkerLook(look))
     }
     const create = () => {
-        if (ready) onCreate({ name: trimmed, look, spaceId, ...(address ? { emailLocalPart: localPart } : {}) })
+        if (ready) onCreate({ name: trimmed, look, spaceId, approval: { ask: approvals !== 'none', tasks: approvals === 'some' ? approvalTasks.trim() : '' }, ...(address ? { emailLocalPart: localPart } : {}) })
     }
 
     return (
@@ -133,11 +142,21 @@ function NewCoworkerContent({ boxes, boxId = null, modelSlot, withLook = true, a
                             </motion.div>
                         )}
                     </AnimatePresence>
-                    {boxes.length > 1 && <BoxPills boxes={boxes} value={spaceId} onChange={setSpaceId} />}
+                    {boxes.length > 1 && <Pills label={t('boxLabel')} options={boxes.map(box => ({ id: box.id, label: box.name?.trim() || tAgent('untitledBox') }))} value={spaceId} onChange={setSpaceId} />}
+                    <div className="flex flex-col gap-1.5">
+                        <Pills label={t('approvalsLabel')} options={APPROVAL_MODES.map(mode => ({ id: mode, label: t(`approvals.${mode}`) }))} value={approvals} onChange={setApprovals} />
+                        {approvals === 'some' && <Input value={approvalTasks} onChange={event => setApprovalTasks(event.target.value)} placeholder={t('approvalsPlaceholder')} aria-label={t('approvals.some')} maxLength={APPROVAL_TASKS_MAX} autoFocus />}
+                    </div>
                     {modelSlot && (
                         <div className="flex min-w-0 items-center justify-between gap-3">
                             <span className="text-sm font-medium">{t('modelLabel')}</span>
                             <span className="min-w-0">{modelSlot}</span>
+                        </div>
+                    )}
+                    {backupSlot && (
+                        <div className="flex min-w-0 items-center justify-between gap-3">
+                            <span className="text-sm font-medium">{t('backupLabel')}</span>
+                            <span className="min-w-0">{backupSlot}</span>
                         </div>
                     )}
                     {/* A long name is cut in the button rather than pushing it out of the dialog on a phone. */}
@@ -173,20 +192,18 @@ function FaceAndSticker({ previewId, look, onChange }: { previewId: string; look
     )
 }
 
-// Every Box the caller manages, one pill each, the one picked filled: one tap, no menu.
-function BoxPills({ boxes, value, onChange }: { boxes: NewCoworkerBox[]; value: string | null; onChange: (id: string) => void }) {
-    const t = useTranslations('dialogs.newCoworker')
-    const tAgent = useTranslations('agent')
+// One choice among a few, one pill each, the one picked filled: one tap, no menu.
+function Pills<Id extends string>({ label, options, value, onChange }: { label: string; options: { id: Id; label: string }[]; value: Id | null; onChange: (id: Id) => void }) {
     return (
         <div className="flex flex-col gap-1.5">
-            <span className="text-sm font-medium">{t('boxLabel')}</span>
-            <div role="radiogroup" aria-label={t('boxLabel')} className="flex flex-wrap gap-1.5">
-                {boxes.map(box => {
-                    const selected = box.id === value
+            <span className="text-sm font-medium">{label}</span>
+            <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-1.5">
+                {options.map(option => {
+                    const selected = option.id === value
                     return (
-                        <button key={box.id} type="button" role="radio" aria-checked={selected} onClick={() => onChange(box.id)} className={cn('ease-standard flex h-8 max-w-full min-w-0 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors duration-(--motion-fast)', selected ? 'border-transparent bg-primary text-primary-foreground' : 'border-border bg-background text-foreground hover:bg-accent/40')}>
+                        <button key={option.id} type="button" role="radio" aria-checked={selected} onClick={() => onChange(option.id)} className={cn('ease-standard flex h-8 max-w-full min-w-0 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors duration-(--motion-fast)', selected ? 'border-transparent bg-primary text-primary-foreground' : 'border-border bg-background text-foreground hover:bg-accent/40')}>
                             {selected && <CheckIcon className="size-3.5 shrink-0" />}
-                            <span className="truncate font-medium">{box.name?.trim() || tAgent('untitledBox')}</span>
+                            <span className="truncate font-medium">{option.label}</span>
                         </button>
                     )
                 })}

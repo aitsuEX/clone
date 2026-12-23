@@ -1,4 +1,4 @@
-import { agentScriptInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, FOREMAN_AGENT_ID, MAX_MEMORY_CHARS, REASONING_EFFORTS, SELF_IMPROVEMENT_KEYS, TOOL_KEYS } from '@rerun/contracts'
+import { agentScriptInputSchema, APPROVAL_TASKS_MAX, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, FOREMAN_AGENT_ID, MAX_MEMORY_CHARS, REASONING_EFFORTS, SELF_IMPROVEMENT_KEYS, TOOL_KEYS } from '@rerun/contracts'
 import { z } from 'zod'
 import { CONNECTOR_TOOL_DEFS } from './connector-tools'
 import { DATABASE_TOOL_DEFS } from './database-tools'
@@ -46,6 +46,13 @@ const MODEL_PIN_PROPERTIES = {
         description:
             `How long the model thinks before it answers: ${REASONING_EFFORTS.join(' | ')}, set with the model it goes with. A coworker that follows the workspace default takes none, so pass \`model\` with it. Each model takes its own slice of these levels; one it does not take is refused with the ones it does. Pass null for the provider's own default. Changing \`model\` without \`effort\` keeps the level already saved, brought down to the deepest the new model takes. The response's \`runsOn.effort\` is the level really saved: report that one.`,
     },
+} as const
+
+const APPROVALS_PROPERTY = {
+    type: 'object',
+    description: 'When this coworker asks a person before it acts, as the user decided. `ask` false lets it work without asking. `tasks` names, in a few words, the only tasks it asks about; leave it out to be asked before anything important.',
+    properties: { ask: { type: 'boolean' }, tasks: { type: 'string', maxLength: APPROVAL_TASKS_MAX } },
+    required: ['ask'],
 } as const
 
 // The same pin on a scheduled task or a trigger, where picking nothing means following the coworker.
@@ -151,11 +158,13 @@ export const AGENT_TOOL_DEFS = [
                 spaceId: { type: 'string', description: 'Optional when the account has a single Box.' },
                 connectors: { type: 'array', items: { type: 'string' }, description: 'Optional catalog slugs to declare on the coworker (see attach_connector). The response gives each one its real status.' },
                 ...MODEL_PIN_PROPERTIES,
+                ...COWORKER_BACKUPS_PROPERTY,
                 verbosity: { type: 'string', description: 'How long its answers to the user are: minimal | concise | normal | detailed. Defaults to normal, the model native behaviour. It shapes the prose only, never how much work the coworker does.' },
                 tools: switchesProperty(
                     TOOL_KEYS,
                     'Capability families, all on by default except createAgent (creating other coworkers). Leave it out unless the user explicitly asks to switch a family off, even when the coworker seems not to need one: the user said "no browser", pass {"browser": false}.',
                 ),
+                approvals: APPROVALS_PROPERTY,
                 selfImprovement: switchesProperty(
                     SELF_IMPROVEMENT_KEYS,
                     'All on by default: the coworker improves its own prompt and installs the tools its work needs. Leave it out unless the user explicitly asks to switch allowSoulEdit or allowToolInstall off.',
@@ -195,6 +204,7 @@ export const AGENT_TOOL_DEFS = [
                 ...COWORKER_BACKUPS_PROPERTY,
                 verbosity: { type: 'string', description: 'How long its answers to the user are: minimal | concise | normal | detailed. Defaults to normal, the model native behaviour. It shapes the prose only, never how much work the coworker does.' },
                 tools: switchesProperty(TOOL_KEYS, 'Capability families to switch, only when the user explicitly asks: the user said "give it the browser back", pass {"browser": true}; "take its shell away", {"shell": false}.'),
+                approvals: APPROVALS_PROPERTY,
                 selfImprovement: switchesProperty(SELF_IMPROVEMENT_KEYS, 'Only when the user explicitly asks to switch allowSoulEdit or allowToolInstall.'),
                 setup: SETUP_PROPERTY,
                 imageId: {

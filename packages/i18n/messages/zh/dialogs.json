@@ -301,7 +301,17 @@
         "faceAndSticker": "脸和贴纸",
         "create": "创建",
         "createNamed": "创建 {name}",
-        "emailLabel": "邮箱"
+        "emailLabel": "邮箱",
+        "approvalsLabel": "请求批准",
+        "approvals": {
+            "all": "任何重要操作前",
+            "some": "仅部分任务",
+            "none": "从不"
+        },
+        "approvalsPlaceholder": "发布帖子、给客户发邮件",
+        "backupLabel": "备用模型",
+        "backupWorkspace": "工作区的备用模型",
+        "backupRemove": "移除备用模型"
     },
     "renameAgent": {
         "title": "重命名同事",
@@ -936,7 +946,9 @@
             "approval": "审批",
             "publish": "发布",
             "vault": "Vault",
-            "soul": "灵魂"
+            "soul": "灵魂",
+            "task": "任务",
+            "coworker": "同事"
         },
         "table": {
             "title": "事件",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "将 {target} 添加到 Vault",
             "vaultAppRemoved": "将 {target} 从 Vault 中移除",
             "vaultAccessChanged": "更改了谁可以使用 {target}",
-            "soulChanged": "编辑了 {target} 的灵魂"
+            "soulChanged": "编辑了 {target} 的灵魂",
+            "taskStarted": "给 {target} 布置了任务",
+            "taskCompleted": "{target} 完成了一项任务",
+            "taskPaused": "{target} 暂停了一项任务，等待 AI 限额重置",
+            "taskFailed": "{target} 未能完成一项任务",
+            "taskStopped": "{target} 的一项任务被停止",
+            "coworkerCreated": "创建了 {target}",
+            "coworkerChanged": "更改了 {target} 的设置",
+            "coworkerPaused": "关闭了 {target}",
+            "coworkerResumed": "重新开启了 {target}",
+            "coworkerDeleted": "删除了 {target}"
         }
     },
     "phonePrompt": {

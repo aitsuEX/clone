@@ -4,7 +4,7 @@ import type { NewCoworker } from '@/components/dialogs/new-agent/NewCoworkerDial
 import { useBoxViewer } from '@/hooks/useBoxAccess'
 import { useBoardStore } from '@/stores/board.store'
 import { track } from '@rerun/analytics/client'
-import type { PinnedModel } from '@rerun/contracts'
+import type { BoxDefaultModel, PinnedModel } from '@rerun/contracts'
 
 // The coworker of the New coworker dialog, created at once in the Box it picked, on a cell the server
 // finds, with its look and the model picked; then its chat opens and it introduces itself.
@@ -17,8 +17,8 @@ export function useStartScratchAgent() {
     const viewer = useBoxViewer()
     const isFirstAgent = useBoardStore(s => s.spaces.length === 0)
 
-    return ({ name, look, spaceId, emailLocalPart }: NewCoworker, model?: PinnedModel) => {
-        const request = { kind: 'scratch' as const, draft: { name: name.trim(), look, serviceSlugs: [], ...(model ? { model } : {}), ...(emailLocalPart ? { emailLocalPart } : {}) } }
+    return ({ name, look, spaceId, approval, emailLocalPart }: NewCoworker, model?: PinnedModel, backup?: BoxDefaultModel) => {
+        const request = { kind: 'scratch' as const, draft: { name: name.trim(), look, serviceSlugs: [], approval, ...(model ? { model } : {}), ...(backup ? { backup } : {}), ...(emailLocalPart ? { emailLocalPart } : {}) } }
         if (spaceId) void placeInBox(request, spaceId, viewer)
         else requestCreation({ ...request, spaceId: null }, viewer)
         if (isFirstAgent) track('first_agent_created', { template: 'scratch' })

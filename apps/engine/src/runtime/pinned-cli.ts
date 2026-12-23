@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { lookup } from 'node:dns'
 import { createReadStream, createWriteStream, existsSync } from 'node:fs'
 import { chmod, mkdir, readdir, rename, rm, statfs } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
@@ -6,6 +7,7 @@ import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import type { ReadableStream as WebReadableStream } from 'node:stream/web'
 import { x as untar } from 'tar'
+import { Agent } from 'undici'
 import { env } from '../config/env.js'
 import { logger } from '../lib/logger.js'
 
@@ -57,6 +59,38 @@ export function passedThroughEnv(): Record<string, string> {
     return Object.fromEntries(PASSED_THROUGH.flatMap(name => (process.env[name] ? [[name, process.env[name]!]] : [])))
 }
 
+// Some networks block one of the four addresses GitHub serves release files from, and a resolver that
+// only answers that one fails every download. The certificate and the pinned digest are checked either way.
+const GITHUB_FILE_HOST = 'release-assets.githubusercontent.com'
+const GITHUB_FILE_ADDRESSES = ['185.199.108.133', '185.199.109.133', '185.199.110.133', '185.199.111.133']
+
+const throughAddress = (address: string) =>
+    new Agent({
+        connect: {
+            lookup: (hostname, options, callback) => {
+                if (hostname !== GITHUB_FILE_HOST) return lookup(hostname, options, callback)
+                return options.all ? callback(null, [{ address, family: 4 }]) : callback(null, address, 4)
+            },
+        },
+    })
+
+async function fetchArchive(url: string): Promise<Response> {
+    const get = (dispatcher?: Agent) => fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(10 * 60_000), ...(dispatcher ? { dispatcher } : {}) } as RequestInit)
+    try {
+        return await get()
+    } catch (err) {
+        // A download that ran out of time reached its server: another address would not be faster.
+        if (new URL(url).hostname !== 'github.com' || (err instanceof Error && err.name === 'TimeoutError')) throw err
+        for (const address of GITHUB_FILE_ADDRESSES) {
+            logger.warn({ err, address }, 'vendor CLI download failed, trying another address of GitHub')
+            try {
+                return await get(throughAddress(address))
+            } catch {}
+        }
+        throw err
+    }
+}
+
 export function pinnedCli(spec: PinnedCliSpec): PinnedCli {
     const configuredPath = () => env()[spec.configuredVar]
     const installedPath = (version = spec.version) => join(spec.toolsDir(version), spec.binary)
@@ -69,7 +103,7 @@ export function pinnedCli(spec: PinnedCliSpec): PinnedCli {
     }
 
     async function download(url: string, target: string): Promise<void> {
-        const response = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(10 * 60_000) })
+        const response = await fetchArchive(url)
         if (!response.ok || !response.body) throw spec.unavailable(`${spec.name} download failed: ${response.status} ${response.statusText}`)
         await pipeline(Readable.fromWeb(response.body as WebReadableStream<Uint8Array>), createWriteStream(target, { mode: 0o600 }))
     }

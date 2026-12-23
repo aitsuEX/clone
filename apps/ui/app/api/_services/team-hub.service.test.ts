@@ -2,13 +2,16 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { dispatchAccountTool } from '@/app/api/_services/mcp-account.service'
-import { getAgent } from '@/lib/engine/client'
+import { assertPermission } from '@/app/api/_auth/permissions'
+import { getAgent, listAuditEvents } from '@/lib/engine/client'
 
 import { dispatchTeamHubTool, isTeamHubTool } from './team-hub.service'
 
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))
 vi.mock('@/app/api/_services/mcp-account.service', () => ({ dispatchAccountTool: vi.fn() }))
-vi.mock('@/lib/engine/client', () => ({ getAgent: vi.fn() }))
+vi.mock('@/lib/engine/client', () => ({ getAgent: vi.fn(), listAuditEvents: vi.fn() }))
+vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn(async () => ({})) }))
+vi.mock('@/app/api/_auth/permissions', () => ({ assertPermission: vi.fn() }))
 
 const WORKSPACE_ID = 7
 
@@ -38,6 +41,28 @@ describe('dispatchTeamHubTool', () => {
         const args = { agentId: 'a1', runId: 'r1' }
         expect(await dispatchTeamHubTool('auditor', WORKSPACE_ID, name, args)).toEqual({ ok: true })
         expect(dispatchAccountTool).toHaveBeenCalledWith({ kind: 'workspace', workspaceId: WORKSPACE_ID }, accountTool, args)
+    })
+
+    describe('read_member_record', () => {
+        const member = { kind: 'user', userId: 'u1', workspaceId: WORKSPACE_ID } as never
+        const event = (action: string, name: string) => ({ at: '2026-12-01T10:00:00.000Z', action, actor: { kind: 'member', id: name, name, email: `${name}@acme.test` }, target: 'Nova', source: 'app' })
+
+        beforeEach(() => {
+            vi.mocked(listAuditEvents).mockResolvedValue({ events: [event('taskStarted', 'Ada'), event('actionApproved', 'Ada'), event('taskStarted', 'Bob')], truncated: false } as never)
+        })
+
+        it('keeps the entries of one person and one kind', async () => {
+            const read = (await dispatchTeamHubTool('auditor', WORKSPACE_ID, 'read_member_record', { person: 'ada', kind: 'task' }, member)) as { total: number; entries: unknown[] }
+            expect(read).toMatchObject({ total: 1, entries: [{ who: 'Ada', did: 'taskStarted', target: 'Nova' }] })
+            expect(assertPermission).toHaveBeenCalledWith(member, 'workspace.audit')
+        })
+
+        it('reads nothing for a run that speaks for nobody, nor for a member whose role does not open it', async () => {
+            await expect(dispatchTeamHubTool('auditor', WORKSPACE_ID, 'read_member_record', {})).rejects.toThrow('only read for a person')
+            vi.mocked(assertPermission).mockRejectedValueOnce(new Error('no'))
+            await expect(dispatchTeamHubTool('auditor', WORKSPACE_ID, 'read_member_record', {}, member)).rejects.toThrow('no')
+            expect(listAuditEvents).not.toHaveBeenCalled()
+        })
     })
 
     it('checks the switch on the calling coworker', async () => {

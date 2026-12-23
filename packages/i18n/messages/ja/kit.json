@@ -10,7 +10,8 @@
             "approve": "承認",
             "approved": "承認済み",
             "waitingFor": "{name}の回答待ち",
-            "onlyApprover": "{name}だけが回答できます"
+            "onlyApprover": "{name}だけが回答できます",
+            "approveRest": "承認し、このチャットでは今後確認しない"
         },
         "alert": {
             "title": "通知",

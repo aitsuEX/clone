@@ -19,7 +19,8 @@ export type ApprovalApprover = { name: string; photo?: string | null; you?: bool
 
 export type ActionApprovalBlockProps = {
     approvals: ApprovalItem[]
-    onSubmit: (decisions: ApprovalDecision[]) => void
+    // `restOfChat`: the coworker is also told not to ask again in this conversation.
+    onSubmit: (decisions: ApprovalDecision[], options?: { restOfChat?: boolean }) => void
     disabled?: boolean
     // Rendered in the conversation's own scroll rather than pinned above the composer: no dock margin.
     inline?: boolean
@@ -79,13 +80,14 @@ function ApprovalCard({ approvals, onSubmit, disabled, inline, className }: Appr
     const locked = disabled || submitted
     const approval = approvals[current]
     const currentDecision = decisions[current]
+    const lastToDecide = approvals.every((_, index) => index === current || decisions[index])
 
     const goTo = (index: number) => {
         if (locked || declining || index < 0 || index >= approvals.length) return
         setCurrent(index)
     }
 
-    const decide = (decision: ApprovalDecision['decision'], reason?: string) => {
+    const decide = (decision: ApprovalDecision['decision'], reason?: string, restOfChat = false) => {
         if (disabled || submittedRef.current || !approval) return
 
         const nextDecisions = {
@@ -104,7 +106,8 @@ function ApprovalCard({ approvals, onSubmit, disabled, inline, className }: Appr
                 approvals.map((item, index) => ({
                     ...item,
                     ...nextDecisions[index],
-                }))
+                })),
+                ...(restOfChat ? [{ restOfChat }] : [])
             )
             return
         }
@@ -178,6 +181,11 @@ function ApprovalCard({ approvals, onSubmit, disabled, inline, className }: Appr
                                 {currentDecision?.decision === 'approved' ? t('chat.actionApproval.approved') : t('chat.actionApproval.approve')}
                             </Button>
                         </div>
+                        {lastToDecide && (
+                            <Button size="sm" variant="ghost" disabled={locked} onClick={() => decide('approved', undefined, true)} data-hitl="approve-rest" className="ms-auto h-auto min-h-8 whitespace-normal text-end text-muted-foreground">
+                                {t('chat.actionApproval.approveRest')}
+                            </Button>
+                        )}
                     </motion.div>
                 )}
             </AnimatePresence>

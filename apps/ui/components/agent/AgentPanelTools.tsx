@@ -8,6 +8,7 @@ import { getAgentDetailAction, listAgentToolsAction, updateAgentConfigAction } f
 import { getBrowserSettingsSupportAction, updateBrowserAllowedSitesAction, updateBrowserSettingAction, type BrowserSetting, type BrowserSettingsSupport } from '@/app/api/_actions/browser-sites.actions'
 import { applyCapabilityPresetAction, getReadOnlySupportAction } from '@/app/api/_actions/capability-presets.actions'
 import { getApproverChoicesAction, setAgentApproverAction, type ApproverChoices } from '@/app/api/_actions/approver.actions'
+import { ApprovalTasksField } from '@/components/agent/ApprovalTasksField'
 import { ApproverSetting, type ApproverChoice } from '@/components/agent/ApproverSetting'
 import { Tooltip, TooltipContent, TooltipDisabledReason, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
@@ -126,6 +127,7 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
     const [approverChoices, setApproverChoices] = useState<ApproverChoices>({ supported: false, members: [] })
     const [approver, setApprover] = useState<ApproverChoice>(null)
     const [storedApprover, setStoredApprover] = useState<Approver | null>(null)
+    const [approvalTasks, setApprovalTasks] = useState('')
     const [loading, setLoading] = useState(true)
     const [pending, setPending] = useState<Set<string>>(new Set())
     const [error, setError] = useState<string | null>(null)
@@ -156,6 +158,7 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                 setReadOnlySupported(readOnlyHeld)
                 setApproverChoices(choices)
                 setApprover(detail.config.approver?.id ?? null)
+                setApprovalTasks(detail.config.approvalTasks ?? '')
                 setStoredApprover(detail.config.approver ?? null)
             })
             .catch(() => setError(t('unreachable')))
@@ -264,6 +267,19 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
         [agentId, approver, withPending]
     )
 
+    const handleApprovalTasks = useCallback(
+        async (next: string) => {
+            const previous = approvalTasks
+            await withPending(
+                'approvalTasks',
+                () => setApprovalTasks(next),
+                () => setApprovalTasks(previous),
+                { approvalTasks: next }
+            )
+        },
+        [approvalTasks, withPending]
+    )
+
     const handleAllowedSites = useCallback(
         async (next: string[]) => {
             const previous = allowedSites
@@ -319,7 +335,8 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                     const isPaidData = family.family === 'paidData'
                     const isBrowser = family.family === 'browser' && (browserSupport.allowedSites || browserSupport.keepConsentBanners || browserSupport.freshSession)
                     // Approvals have someone to be addressed to once a second member reaches the coworker.
-                    const isApproval = family.family === 'requestApproval' && approverChoices.supported && (approverChoices.members.length > 1 || approver !== null)
+                    const isApproval = family.family === 'requestApproval'
+                    const picksApprover = approverChoices.supported && (approverChoices.members.length > 1 || approver !== null)
                     const expanded = (isSelf || isPaidData || isBrowser || isApproval) && checked
                     const locked = lockedBy(family.family)
                     return (
@@ -399,7 +416,8 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                                             )}
                                         </PanelList>
                                     )}
-                                    {isApproval && <ApproverSetting members={approverChoices.members} value={approver} stored={storedApprover} onChange={handleApprover} disabledReason={manageReason} />}
+                                    {isApproval && <ApprovalTasksField value={approvalTasks} onSave={handleApprovalTasks} disabledReason={manageReason} />}
+                                    {isApproval && picksApprover && <ApproverSetting members={approverChoices.members} value={approver} stored={storedApprover} onChange={handleApprover} disabledReason={manageReason} />}
                                     {isPaidData && (
                                         <PanelList className={SUB_LIST}>
                                             <SettingSwitch

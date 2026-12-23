@@ -5,6 +5,7 @@ import { shellTools } from './builtin/shell.js'
 import { webTools } from './builtin/web.js'
 import { memoryTools } from './builtin/memory.js'
 import { dbTools } from './builtin/db.js'
+import { postTools } from './builtin/posts.js'
 import { sharedDbTools } from './builtin/shared-db.js'
 import { brainTools } from './builtin/brain.js'
 import { skillTools } from './builtin/skills.js'
@@ -14,7 +15,7 @@ import { scheduleTools } from './builtin/schedule.js'
 import { triggerTools } from './builtin/trigger.js'
 import { delegateTools } from './builtin/delegate.js'
 import { callAgentTools } from './builtin/call-agent.js'
-import { teamTools } from './builtin/team.js'
+import { recordTools, teamTools } from './builtin/team.js'
 import { createAgentTools } from './builtin/create-agent.js'
 import { aiStatusTools } from './builtin/ai-status.js'
 import { browserTools } from './builtin/browser.js'
@@ -57,7 +58,7 @@ const FAMILIES: FamilyDef[] = [
     { family: 'web', description: 'Fetch URLs, search the web, and download files into the workspace.', build: webTools, enabled: c => c.tools.web },
     { family: 'memory', description: 'Persist durable facts and recall them by hybrid semantic + keyword search.', build: memoryTools, enabled: c => c.tools.memory },
     { family: 'db', description: 'A private SQLite database the coworker can create, migrate and query for structured records.', build: dbTools, enabled: c => c.tools.db },
-    { family: 'sharedDb', description: 'A SQLite database shared by every coworker of this space: common tables they all read and write.', build: sharedDbTools, enabled: c => c.tools.sharedDb },
+    { family: 'sharedDb', description: 'A SQLite database shared by every coworker of this space: common tables they all read and write.', build: ctx => ({ ...sharedDbTools(ctx), ...postTools(ctx) }), enabled: c => c.tools.sharedDb },
     { family: 'brain', description: 'Search and read the company brain, what is known about the company, and propose changes a person reviews.', build: brainTools, enabled: c => c.tools.brain },
     { family: 'skills', description: 'Create, read, update and delete reusable skill folders: a SKILL.md procedure plus the reference files it loads on demand, and propose a capture the user approves inline.', build: ctx => ({ ...skillTools(ctx), ...skillProposeTool(ctx) }), enabled: c => c.tools.skills },
     { family: 'self', description: 'Self-improvement: rewrite its own soul, set how long its answers are, install packages, register MCP servers, and auto-curate its memory.', build: selfTools, enabled: c => c.selfImprovement.enabled, onDemand: true },
@@ -65,7 +66,7 @@ const FAMILIES: FamilyDef[] = [
     { family: 'trigger', description: 'Expose public webhook URLs that start a run when an external service calls them, with the caller payload attached.', build: triggerTools, enabled: c => c.tools.trigger, onDemand: true },
     { family: 'delegate', description: 'Spawn an ephemeral sub-coworker to run a self-contained subtask to completion.', build: delegateTools, enabled: c => c.tools.delegate, onDemand: true },
     { family: 'callAgent', description: 'Message another persistent coworker on this engine, named with @name in the instructions.', build: callAgentTools, enabled: c => c.tools.callAgent },
-    { family: 'team', description: 'Read the other coworkers of the workspace: their status, scheduled tasks, triggers and recent runs, without changing anything.', build: teamTools, enabled: c => c.tools.team },
+    { family: 'team', description: 'Read the other coworkers of the workspace: their status, scheduled tasks, triggers and recent runs, without changing anything.', build: ctx => ({ ...teamTools(ctx), ...recordTools(ctx) }), enabled: c => c.tools.team },
     { family: 'createAgent', description: 'Create new coworkers in a Box of the workspace, with the capabilities it has itself, after asking a person when nobody asked for them.', build: createAgentTools, enabled: c => c.tools.createAgent, onDemand: true },
     { family: 'aiProviders', description: 'See which AI provider and model it runs on, the other providers connected to the workspace, and the Rerun credit or subscription quota left on each.', build: aiStatusTools, enabled: c => c.tools.aiProviders, onDemand: true },
     { family: 'browser', description: 'Navigate JavaScript-heavy or bot-protected pages with a real Chromium browser, capture screenshots, and hand the browser to the user for a sign-in or a captcha.', build: ctx => ({ ...browserTools(ctx), ...(desktopEnabled() ? requestTakeoverTool(ctx) : {}) }), enabled: c => c.tools.browser, onDemand: true },

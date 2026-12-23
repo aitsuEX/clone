@@ -495,6 +495,11 @@
             "label": "승인자",
             "inChat": "채팅 중인 사람",
             "owner": "소유자"
+        },
+        "approvalTasks": {
+            "label": "다음 작업 전에만 묻기",
+            "placeholder": "게시물 게시, 고객에게 이메일",
+            "hint": "비워 두면 중요한 일 전에 항상 묻습니다."
         }
     },
     "agentPanelTriggers": {

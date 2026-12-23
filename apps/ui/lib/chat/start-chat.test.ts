@@ -1,4 +1,4 @@
-import { serializeApprovalDecisions } from '@rerun/contracts'
+import { HITL_CANCELLED, serializeApprovalDecisions } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({ chat: vi.fn(), recordAudit: vi.fn(async () => {}) }))
@@ -34,8 +34,20 @@ describe('an answer to a card', () => {
         expect(mocks.recordAudit).toHaveBeenCalledWith(7, by, expect.objectContaining({ action: 'actionApproved' }))
     })
 
-    it('writes nothing for an ordinary message, nor for one the engine refused', async () => {
-        await startChat(conn, 'eng-nova', { message: 'Thanks!', author: { id: 'u1' } }, null)
+    it('keeps a task a member gave, without what they wrote', async () => {
+        await startChat(conn, 'eng-nova', { message: 'Write three captions', author: { id: 'u1' } }, null)
+        expect(mocks.recordAudit.mock.calls).toEqual([[7, { kind: 'member', userId: 'u1' }, { action: 'taskStarted', about: { engineAgentId: 'eng-nova' } }]])
+    })
+
+    it('reads the approval that also stops the questions of this chat', async () => {
+        const rest = serializeApprovalDecisions([{ action: 'Post it', decision: 'approved' }], { restOfChat: true })
+        expect(rest).toContain('Do not ask for my approval again in this chat')
+        await startChat(conn, 'eng-nova', { message: rest, author: { id: 'u1' } }, null)
+        expect(mocks.recordAudit.mock.calls).toEqual([[7, { kind: 'member', userId: 'u1' }, { action: 'actionApproved', target: 'Post it', about: { engineAgentId: 'eng-nova' } }]])
+    })
+
+    it('writes nothing for an answer to a question, nor for a message the engine refused', async () => {
+        await startChat(conn, 'eng-nova', { message: HITL_CANCELLED.question, author: { id: 'u1' } }, null)
         mocks.chat.mockResolvedValue(new Response('busy', { status: 500 }))
         await startChat(conn, 'eng-nova', { message: decisions, author: { id: 'u1' } }, null)
         expect(mocks.recordAudit).not.toHaveBeenCalled()

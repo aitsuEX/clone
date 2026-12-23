@@ -301,7 +301,17 @@
         "faceAndSticker": "פנים וסטיקר",
         "create": "ליצור",
         "createNamed": "ליצור את {name}",
-        "emailLabel": "אימייל"
+        "emailLabel": "אימייל",
+        "approvalsLabel": "לבקש אישור",
+        "approvals": {
+            "all": "לפני כל דבר חשוב",
+            "some": "רק במשימות מסוימות",
+            "none": "אף פעם"
+        },
+        "approvalsPlaceholder": "פרסום פוסט, מייל ללקוח",
+        "backupLabel": "מודל גיבוי",
+        "backupWorkspace": "הגיבויים של סביבת העבודה",
+        "backupRemove": "הסרת מודל הגיבוי"
     },
     "renameAgent": {
         "title": "לשנות את שם העמית",
@@ -936,7 +946,9 @@
             "approval": "אישורים",
             "publish": "פרסום",
             "vault": "Vault",
-            "soul": "נשמה"
+            "soul": "נשמה",
+            "task": "משימות",
+            "coworker": "עמיתים"
         },
         "table": {
             "title": "אירועים",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "הוסיף את {target} ל-Vault",
             "vaultAppRemoved": "הסיר את {target} מה-Vault",
             "vaultAccessChanged": "שינה מי יכול להשתמש ב-{target}",
-            "soulChanged": "ערך את הנשמה של {target}"
+            "soulChanged": "ערך את הנשמה של {target}",
+            "taskStarted": "נתן משימה ל{target}",
+            "taskCompleted": "{target} סיים משימה",
+            "taskPaused": "{target} השהה משימה עד לאיפוס מגבלת ה-AI",
+            "taskFailed": "{target} לא הצליח לסיים משימה",
+            "taskStopped": "משימה של {target} נעצרה",
+            "coworkerCreated": "יצר את {target}",
+            "coworkerChanged": "שינה את ההגדרות של {target}",
+            "coworkerPaused": "כיבה את {target}",
+            "coworkerResumed": "הפעיל מחדש את {target}",
+            "coworkerDeleted": "מחק את {target}"
         }
     },
     "phonePrompt": {

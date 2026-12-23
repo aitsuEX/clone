@@ -301,7 +301,17 @@
         "faceAndSticker": "臉和貼圖",
         "create": "建立",
         "createNamed": "建立 {name}",
-        "emailLabel": "電子郵件"
+        "emailLabel": "電子郵件",
+        "approvalsLabel": "請求核准",
+        "approvals": {
+            "all": "任何重要操作前",
+            "some": "僅部分任務",
+            "none": "從不"
+        },
+        "approvalsPlaceholder": "發布貼文、寄信給客戶",
+        "backupLabel": "備用模型",
+        "backupWorkspace": "工作區的備用模型",
+        "backupRemove": "移除備用模型"
     },
     "renameAgent": {
         "title": "重新命名同事",
@@ -936,7 +946,9 @@
             "approval": "核准",
             "publish": "發布",
             "vault": "Vault",
-            "soul": "靈魂"
+            "soul": "靈魂",
+            "task": "任務",
+            "coworker": "同事"
         },
         "table": {
             "title": "事件",
@@ -1000,7 +1012,17 @@
             "vaultAppAdded": "將 {target} 加入 Vault",
             "vaultAppRemoved": "將 {target} 從 Vault 移除",
             "vaultAccessChanged": "變更了誰可以使用 {target}",
-            "soulChanged": "編輯了 {target} 的靈魂"
+            "soulChanged": "編輯了 {target} 的靈魂",
+            "taskStarted": "交給 {target} 一項任務",
+            "taskCompleted": "{target} 完成了一項任務",
+            "taskPaused": "{target} 暫停了一項任務，等待 AI 額度重設",
+            "taskFailed": "{target} 無法完成一項任務",
+            "taskStopped": "{target} 的一項任務已停止",
+            "coworkerCreated": "建立了 {target}",
+            "coworkerChanged": "變更了 {target} 的設定",
+            "coworkerPaused": "關閉了 {target}",
+            "coworkerResumed": "重新開啟了 {target}",
+            "coworkerDeleted": "刪除了 {target}"
         }
     },
     "phonePrompt": {

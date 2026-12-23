@@ -18,7 +18,7 @@ export function createAgentTools(ctx: RunContext): ToolSet {
             execute: () => call('list_spaces', {}),
         }),
         create_agent: tool({
-            description: `Create a new coworker of the workspace. It appears on the board at once, in the Box you name (your own Box when you leave spaceId out). It gets the capabilities you have, except this one, and runs on the workspace default model. ${approval} Write its soul properly: it is who it is, what it owns and how it works.`,
+            description: `Create a new coworker of the workspace. It appears on the board at once, in the Box you name (your own Box when you leave spaceId out). It gets the capabilities you have, except this one, asks for approval when you do, and runs on the workspace default model. ${approval} Write its soul properly: it is who it is, what it owns and how it works.`,
             inputSchema: z.object({
                 name: z.string().min(1).describe('Free display name, e.g. "Content Manager".'),
                 description: z.string().optional().describe('One line on its role: what this coworker is for.'),

@@ -205,7 +205,7 @@ export function PeekReceipt({ phase, pending, agentId, agentName }: { phase: Pee
 export function PeekWidget({ pending, agentId, sessionId, onSubmit, onDismiss, skippable = true }: { pending: PendingRequest; agentId: string; sessionId: string; onSubmit: (text: string) => void; onDismiss: () => void; skippable?: boolean }) {
     const approver = useApprovalApprover(pending, agentId)
     if (pending.kind === 'question') return <QuestionForm inline skippable={skippable} target={{ kind: 'agent', agentId }} questions={pendingQuestions(pending.input)} onSend={onSubmit} />
-    if (pending.kind === 'approval') return approver === null ? null : <ActionApprovalBlock inline approvals={pendingApprovals(pending.input)} approver={approver} onSubmit={decisions => onSubmit(serializeApprovalDecisions(decisions))} />
+    if (pending.kind === 'approval') return approver === null ? null : <ActionApprovalBlock inline approvals={pendingApprovals(pending.input)} approver={approver} onSubmit={(decisions, options) => onSubmit(serializeApprovalDecisions(decisions, options))} />
     return <SecretRequestBlock inline agentId={agentId} sessionId={sessionId} secrets={pendingSecrets(pending.input)} reason={typeof pending.input.reason === 'string' ? pending.input.reason : undefined} onDone={onSubmit} {...(skippable && { onSkip: () => onSubmit(HITL_CANCELLED.secret), onDismiss })} />
 }
 
