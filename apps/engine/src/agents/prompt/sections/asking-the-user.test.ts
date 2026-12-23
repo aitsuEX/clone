@@ -16,6 +16,12 @@ describe('the approvals a coworker asks for', () => {
         expect(text).not.toContain('before a consequential')
     })
 
+    it('lets the person stop the questions of a chat, for the tasks named too', () => {
+        const text = sectionWith('publishing a post')
+        expect(text).toContain('until whoever answers your approvals tells you to stop asking in this chat')
+        expect(text).not.toContain('Always ask')
+    })
+
     it('says nothing of them once approvals are switched off', () => {
         expect(sectionWith('publishing a post', false)).not.toContain('publishing a post')
     })

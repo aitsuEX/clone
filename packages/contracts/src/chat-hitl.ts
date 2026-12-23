@@ -429,7 +429,7 @@ export function findPendingAlert(messages: readonly { role: string; parts: reado
 }
 
 // The person's standing go-ahead for the rest of one conversation, sent with their approval.
-const NO_MORE_APPROVALS = 'Do not ask for my approval again in this chat: go ahead with the rest on your own.'
+const NO_MORE_APPROVALS = 'Do not ask for my approval again in this chat: go ahead with the rest on your own. This is my standing approval, also for the tasks you normally ask me about.'
 
 export function serializeApprovalDecisions(decisions: ApprovalDecision[], { restOfChat = false }: { restOfChat?: boolean } = {}): string {
     const blocks = decisions.map((item, index) => {

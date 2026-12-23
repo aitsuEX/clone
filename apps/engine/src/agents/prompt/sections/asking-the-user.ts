@@ -22,7 +22,7 @@ const foremanAskingNote = (cards: string, files: boolean) =>
 
 const APPROVAL_FOR_TASKS = 'request_approval before the tasks listed at the end'
 
-const approvalTasksNote = (tasks: string) => ` The user wants approvals for these tasks only: ${JSON.stringify(tasks)}. Always ask before one of them, and do everything else without asking, unless a tool answers that it needs an approval.`
+const approvalTasksNote = (tasks: string) => ` The user wants approvals for these tasks only: ${JSON.stringify(tasks)}. Ask before one of them, until whoever answers your approvals tells you to stop asking in this chat: from then on, do these tasks too without a card for the rest of it, unless they say otherwise. Do everything else without asking, unless a tool answers that it needs an approval.`
 
 export const askingTheUserSection: PromptSection = ({ agent, kind, tools }) => {
     const approvalTasks = tools.requestApproval ? agent.config.approvalTasks : ''
