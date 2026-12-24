@@ -1,4 +1,4 @@
-import { chatCardOf, connectCardOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseMeetingWake, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, startedMeetingOf, meetingNeedsMachineOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggerPayload } from '@rerun/contracts'
+import { chatCardOf, connectCardOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseMeetingWake, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, restatedNoteIndex, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, startedMeetingOf, meetingNeedsMachineOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggerPayload } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { memo } from 'react'
 import { View } from 'react-native'
@@ -216,7 +216,12 @@ function MessageViewContent({ message, isLastAssistant, running, settled = false
         flushSteps()
         blocks.push(block)
     }
+    const restatedNote = restatedNoteIndex(message.parts)
     message.parts.forEach((part, index) => {
+        if (index === restatedNote) {
+            addStep({ key: `n${index}`, symbol: 'brain', status: 'done', node: <ReasoningStep text={(part as { text: string }).text} streaming={false} /> }, index)
+            return
+        }
         if (part.type === 'text') {
             flushSteps()
             buffer += (part as { text: string }).text

@@ -64,7 +64,7 @@ import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { cn } from '@/lib/utils'
-import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, tableRefsOfParts, toolActivityOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
+import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, restatedNoteIndex, tableRefsOfParts, toolActivityOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { BrainIcon, FoldVerticalIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
@@ -249,11 +249,13 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
 
     const renderAssistantSteps = (): AssistantStep[] => {
         const lastPart = message.parts.length - 1
-        const firstText = message.parts.findIndex(part => part.type === 'text' && !!part.text)
+        const restatedNote = restatedNoteIndex(message.parts)
+        const firstText = message.parts.findIndex((part, i) => part.type === 'text' && !!part.text && i !== restatedNote)
         const classify = (part: (typeof message.parts)[number], i: number): RenderStep => {
             const gkey = `${message.id}-${i}`
             if (part.type === 'text') {
                 if (!part.text) return null
+                if (i === restatedNote) return { kind: 'group-item', key: gkey, iconProps: { icon: BrainIcon }, node: <ReasoningStep text={part.text} isStreaming={false} />, status: 'done' }
                 const streaming = isActive && i === lastPart
                 return { kind: 'text', key: gkey, markdown: part.text, streaming, node: <MessageBubbles agentId={agentId} isAnimating={streaming} createdAt={i === firstText ? createdAt : undefined}>{part.text}</MessageBubbles> }
             }
