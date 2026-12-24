@@ -21,6 +21,7 @@ services:
         NEXT_PUBLIC_OAUTH_PROVIDERS: ${NEXT_PUBLIC_OAUTH_PROVIDERS:-}
         NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
         NEXT_PUBLIC_HCAPTCHA_SITE_KEY: ${NEXT_PUBLIC_HCAPTCHA_SITE_KEY:-}
+        RERUN_LOW_MEMORY_BUILD: ${RERUN_LOW_MEMORY_BUILD:-}
     env_file: .env
     environment:
       # The engine below goes to the first workspace that needs one.

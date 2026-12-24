@@ -92,7 +92,7 @@ The server ran out of memory: `dmesg | grep -i "out of memory"` confirms it. Add
 
 Symptoms: `Killed`, exit code `137`, or `JavaScript heap out of memory` while building the app.
 
-The app build needs about 6 GB of memory. In Docker Desktop, raise it in **Settings > Resources > Memory**. On a small VPS, add swap, or build the image on another machine.
+The app build can use 14 GB of memory. Set `RERUN_LOW_MEMORY_BUILD=1` in `.env` to bring it down to about 8 GB: the build then skips the type check. In Docker Desktop, raise the memory in **Settings > Resources > Memory**. On a small VPS, add swap, or build the image on another machine.
 
 ## Changing `.env` changed nothing
 

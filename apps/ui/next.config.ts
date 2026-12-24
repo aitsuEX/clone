@@ -6,6 +6,9 @@ import createNextIntlPlugin from "next-intl/plugin";
 // every process of the same build inlines one value.
 process.env.NEXT_PUBLIC_BUILD_SHA ??= process.env.NODE_ENV === "production" ? `build-${Date.now()}` : "dev";
 
+// A build on a machine with little memory: about 8 GB instead of 14. The types are checked by `ts-check`.
+const lowMemoryBuild = process.env.RERUN_LOW_MEMORY_BUILD === "1";
+
 const nextConfig: NextConfig = {
   // A phone on the same wifi opens the dev server by its LAN address, which Next refuses to serve
   // scripts to unless it is listed here. A Conductor cloud workspace serves it behind
@@ -27,6 +30,7 @@ const nextConfig: NextConfig = {
     // charts, editors and forms, and the icon pack ten thousand files.
     optimizePackageImports: ["@rerun/ui", "nucleo-ui-outline-18", "radix-ui"],
     agentUpgrade: "security",
+    ...(lowMemoryBuild && { turbopackFileSystemCacheForBuild: false, turbopackSourceMaps: false }),
   },
   // The brand pages live in the back office of Rerun Cloud, an app of its own.
   async redirects() {
@@ -44,6 +48,7 @@ const nextConfig: NextConfig = {
       { source: "/ingest/:path*", destination: "https://eu.i.posthog.com/:path*" },
     ];
   },
+  typescript: { ignoreBuildErrors: lowMemoryBuild },
   skipTrailingSlashRedirect: true,
   // Behind a reverse proxy that compresses (Rerun Cloud's Traefik), Node leaves it to the proxy
   // instead of spending its one event loop on gzip. Read when the server starts.

@@ -21,6 +21,7 @@ Rerun reads its settings from `.env` at the root of your clone. `.env.example` l
 | --- | --- | --- | --- |
 | `NEXT_PUBLIC_APP_URL` | Required | `http://localhost:3000` in `.env.example` | The address people open in their browser, without a trailing slash. Sign-in links, invitations, unsubscribe links and the servers you pair all point there. Baked in by the build. |
 | `RERUN_APP_PORT` | Optional | `3000` | The port of this machine docker compose publishes the app on. |
+| `RERUN_LOW_MEMORY_BUILD` | Optional | Empty | `1` builds the app with about 8 GB of memory instead of 14, without checking its types. Read by the build. |
 
 ## Supabase
 
